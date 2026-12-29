@@ -754,7 +754,7 @@ root.onclick=e=>{const ec=encampo;encampo=false;if(mv){mv=false;e.preventDefault
  if(b.classList.contains('mas'))modo(true);else if(h('ca'))modo(false);else if(h('tab')){irA(+D.tab)}else if(h('ck'))marca(+D.ck);else if(h('go'))abre(+D.go);else if(h('x'))cierra();else if(h('des'))deshace();
  else if(h('gf')){const k=D.gf===gf?'':D.gf;if(k)shut.delete(k);flip(()=>{gf=k;render()},'h'+(k||'hoy'));PG[0].scrollTop=0;const i=PG[0].querySelector(`[data-gf="${D.gf}"] .ic`);sello(i);todos(3)}
  else if(h('ag')){AP.g=D.ag;pinBus();sello($(`[data-ag="${D.ag}"] .ic`))}else if(h('ad')){const d=+D.ad;AP.d=apunte().d===d?null:d;pinBus()}else if(h('ah')){AP.h=apunte().h===D.ah?'':D.ah;pinBus()}
- else if(h('mi'))oye();else if(h('es'))aEscribir(sorda?AYU:'')
+ else if(h('mi'))oye();else if(h('es'))aEscribir(sorda?AYU:dedos?'Toca el micrófono del teclado y habla.':'')
  else if(h('bu')){const y=it(+D.bu);modo(false);muestra(y);render();aLaVista(fila(y.id),true);abre(y.id)}else if(h('nu'))apunta();
  else if(h('ng'))grupo();else if(h('ed'))grupo(D.ed);else if(h('no'))noGrupo();else if(h('ok'))okGrupo();else if(h('bg'))fueraGrupo();
  else if(h('pc')){ng.c=+D.pc;foco()?.blur();pinta('c')}else if(h('pi')){ng.i=+D.pi;ng.mano=true;foco()?.blur();pinta('i')}
@@ -806,10 +806,12 @@ const cuentaAt=()=>{if(ct||!vz)return;OY.innerHTML='<p>Toca el texto si quieres 
 const calla=corta=>{const q=vz;noCuenta();vz=null;if(!q)return;clearTimeout(q.t);clearTimeout(q.w);if(q.di)DI.stop().catch(()=>{});if(q.r){const r=q.r;r.onresult=r.onerror=r.onend=r.onstart=null;if(corta)try{r.abort()}catch{}else{const s=setTimeout(()=>{try{r.stop()}catch{}},3000);r.onend=()=>clearTimeout(s)}}};
 const AYU=dedos?'Aquí no puedo usar el micrófono directamente. Toca el del teclado y habla: entiendo igual el día y la hora.':/Win/.test(navigator.platform)?'Aquí no puedo usar el micrófono. Pulsa Windows + H y dicta en este campo: entiendo igual el día y la hora.':'Aquí no puedo usar el micrófono. Escríbelo en este campo.';
 const aEscribir=t=>{calla(true);root.classList.remove('oye');if(!root.classList.contains('ad'))modo(true);OY.innerHTML=t?`<p>${t}</p>`:'';inp.focus({preventScroll:true});const n=inp.value.length;inp.setSelectionRange(n,n);pinBus()};
-const nada1=(t,otra)=>{calla(true);DC.innerHTML=`<i>${t}</i>`;OY.innerHTML=`<div>${otra?'<button data-mi>Probar otra vez</button>':''}<button data-es>${otra?'Escribir':dedos?'Dictar con el teclado':'Escribir'}</button></div>`};
-const oigo=()=>{if(!vz)return;clearTimeout(vz.t);if(!dicho())vz.t=setTimeout(()=>nada1('No te he oído nada.',true),9000)};
-const llega=()=>{const v=dicho();if(!v||v===inp.value)return;if(ct){noCuenta();hebra()}inp.value=v;vz.z=performance.now()+420;pinVoz();clearTimeout(vz.t);vz.t=setTimeout(cuentaAt,1500)};
-const acabo=()=>{if(!vz)return;if(dicho())cuentaAt();else nada1('No te he oído nada.',true)};
+const nada1=(t,otra)=>{calla(true);DC.innerHTML=`<i>${t}</i>`;OY.innerHTML=`<div>${otra?'<button data-mi>Probar otra vez</button>':''}<button data-es>${dedos?'Dictar con el teclado':'Escribir'}</button></div>`};
+// en iOS 27 el micrófono puede quedarse sordo un rato sin dar error: a la segunda se dice
+let vacias=0;const mudo1=()=>nada1(++vacias>1&&dedos?'Sigo sin oírte. A veces el iPhone deja de escuchar un par de minutos: mientras, dicta con el micrófono del teclado.':'No te he oído nada.',true);
+const oigo=()=>{if(!vz)return;clearTimeout(vz.t);if(!dicho())vz.t=setTimeout(()=>mudo1(),9000)};
+const llega=()=>{const v=dicho();if(!v||v===inp.value)return;if(ct){noCuenta();hebra()}vacias=0;inp.value=v;vz.z=performance.now()+420;pinVoz();clearTimeout(vz.t);vz.t=setTimeout(cuentaAt,1500)};
+const acabo=()=>{if(!vz)return;if(dicho())cuentaAt();else mudo1()};
 const fallo=c=>{if(!vz)return;if(/no-speech|dismissed|stopped/.test(c))return acabo();if(c==='aborted')return;if(c==='rate_limited'||c==='network'||c==='upstream_error')return nada1('El dictado no responde ahora mismo.',true);sorda=true;nada1(AYU,false)};
 // el hilo tiembla mientras hablas
 const hebra=()=>{const q=vz;OY.innerHTML='<svg aria-hidden="true"><path d=""/></svg>';const s=OY.firstChild,p=s.firstChild,W=s.clientWidth||340;let T=0,l=0;const w=n=>{if(vz!==q||!s.isConnected)return;const dt=Math.min(40,n-l||16);l=n;q.a+=((n<q.z?1:.2)-q.a)*dt/130;T+=dt*.006*(.5+q.a);let d='M0 20';for(let x=6;x<=W;x+=6)d+=`L${x} ${(20+Math.sin(Math.PI*x/W)*q.a*(Math.sin(x*.045+T)*9+Math.sin(x*.11-T*1.700)*5+Math.sin(x*.21+T*2.300)*2.500)).toFixed(1)}`;p.setAttribute('d',d);if(!calm)requestAnimationFrame(w)};requestAnimationFrame(w)};
