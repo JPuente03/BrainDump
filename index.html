@@ -330,6 +330,26 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 <link rel="icon" href="icono-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>@media(max-width:500px){html{background:#fff}#ops{box-sizing:border-box;padding-top:env(safe-area-inset-top)!important;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 14px))!important}}</style>
+<style>
+@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 29 dic, 23:26";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
+#nueva{position:fixed;z-index:99;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 100px);display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:26px;background:#1b1a21;color:#fff;font:500 14px/18px "Instrument Sans",sans-serif;box-shadow:0 8px 24px #0003}
+#nueva span{flex:1}#nueva button{flex:none;height:36px;padding:0 14px;border:0;border-radius:18px;background:#fff;color:#1b1a21;font:inherit;font-weight:700}#nueva .x{background:none;color:#fff;padding:0 8px;font-weight:500}
+</style>
+<script>
+// Al abrir la app, o al volver a ella, mira si hay una versión más reciente.
+// Si aún no se ha tocado nada, se recarga sola; si no, avisa, porque al recargar se pierde lo apuntado.
+{const V='3c70e2e4de';let usada=false,mirando=false,luego='';
+for(const e of['pointerdown','touchstart','keydown','input'])addEventListener(e,x=>{if(x.isTrusted)usada=true},{capture:true,passive:true});
+const pon=async v=>{try{sessionStorage.setItem('ver',v)}catch{}try{await fetch('./',{cache:'reload'})}catch{}location.replace('./?v='+v)};
+const avisa=v=>{if(document.getElementById('nueva'))return;const d=document.createElement('div');d.id='nueva';d.setAttribute('role','status');
+d.innerHTML='<span>Hay una versión nueva. Al actualizar se borra lo que hayas apuntado.</span><button class="x">Luego</button><button>Actualizar</button>';
+for(const e of['pointerdown','touchstart','click'])d.addEventListener(e,x=>x.stopPropagation());
+const[a,b]=d.querySelectorAll('button');a.onclick=()=>{luego=v;d.remove()};b.onclick=()=>{b.textContent='Un momento';pon(v)};document.body.append(d)};
+const mira=async()=>{if(mirando||document.visibilityState!=='visible')return;mirando=true;
+try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const{v}=r.ok?await r.json():{};
+if(v&&v!==V&&v!==luego){let ya='';try{ya=sessionStorage.getItem('ver')}catch{}if(!usada&&ya!==v)await pon(v);else if(usada)avisa(v)}}catch{}mirando=false};
+addEventListener('load',mira);addEventListener('visibilitychange',mira);addEventListener('pageshow',e=>e.persisted&&mira())}
+</script>
 </head><body>
 <main id="ops"><div id="tel"><div class="ph" id="app"></div></div><div id="lado"><h1>Estilo de la app</h1><p>El teléfono funciona entero: toca, desliza y escribe. Debajo está todo lo que tiene el mockup de funcionalidad y cómo queda con este estilo. Con Ver, el teléfono te lo enseña.</p><button id="tec" aria-pressed="true"><i></i>Enseñar el teclado del iPhone al escribir</button><div id="inv"></div><h2 id="ni"></h2><p>Toca uno para crear un grupo con él en el teléfono. Si escribes el nombre, por ejemplo «Gimnasio», el icono se elige solo, y luego puedes cambiarlo.</p><div id="gal"></div></div></main>
 <script>
