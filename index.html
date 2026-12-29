@@ -344,14 +344,14 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 <link rel="manifest" href="manifest.webmanifest">
 <style>@media(max-width:500px){html{background:#fff}#ops{box-sizing:border-box;padding-top:env(safe-area-inset-top)!important;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 14px))!important}}</style>
 <style>
-@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 29 dic, 23:33";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
+@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 29 dic, 23:42";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
 #nueva{position:fixed;z-index:99;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 100px);display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:26px;background:#1b1a21;color:#fff;font:500 14px/18px "Instrument Sans",sans-serif;box-shadow:0 8px 24px #0003}
 #nueva span{flex:1}#nueva button{flex:none;height:36px;padding:0 14px;border:0;border-radius:18px;background:#fff;color:#1b1a21;font:inherit;font-weight:700}#nueva .x{background:none;color:#fff;padding:0 8px;font-weight:500}
 </style>
 <script>
 // Al abrir la app, o al volver a ella, mira si hay una versión más reciente.
 // Si aún no se ha tocado nada, se recarga sola; si no, avisa, porque al recargar se pierde lo apuntado.
-{const V='b99471b33e';let usada=false,mirando=false,luego='';
+{const V='f38094c735';let usada=false,mirando=false,luego='';
 for(const e of['pointerdown','touchstart','keydown','input'])addEventListener(e,x=>{if(x.isTrusted)usada=true},{capture:true,passive:true});
 const pon=async v=>{try{sessionStorage.setItem('ver',v)}catch{}try{await fetch('./',{cache:'reload'})}catch{}location.replace('./?v='+v)};
 const avisa=v=>{if(document.getElementById('nueva'))return;const d=document.createElement('div');d.id='nueva';d.setAttribute('role','status');
@@ -547,7 +547,7 @@ const sitio=p=>{let x=0;return Array.from({length:NL},(_,j)=>{if(j===4)x+=20;con
 const pos=p=>{trk.style.transform=`translate3d(${(-p*root.clientWidth).toFixed(2)}px,0,0)`;const m=Math.max(0,Math.min(1,p));if(!MED)mide();sitio(m).forEach(([x,w,k],j)=>{x+=MED.er[0][j]*(1-m)+MED.er[1][j]*m;[0,1].forEach(c=>{const b=LB[c*NL+j];b.style.transform=`translateX(${x.toFixed(2)}px) scaleX(${(w/MED.av[c][j]).toFixed(4)})`;b.style.opacity=(c?Math.min(1,k*1.150):1-k*k*k).toFixed(3)})})};
 const botones=()=>TB.forEach((b,j)=>{const[x,w]=MED['b'+j][tab];b.style.left=x+'px';b.style.width=w+'px'});
 let pp=0,pr=0;
-const irA=t=>{tab=t;TB.forEach((b,j)=>b.setAttribute('aria-selected',j===t));PG.forEach((p,j)=>p.inert=j!==t);botones();cancelAnimationFrame(pr);if(calm){pp=t;return pos(t)}
+const irA=t=>{tab=t=t>.5?1:0;TB.forEach((b,j)=>b.setAttribute('aria-selected',j===t));PG.forEach((p,j)=>p.inert=j!==t);botones();cancelAnimationFrame(pr);if(calm){pp=t;return pos(t)}
  let x=pp,v=0,l=0;const f=n=>{const d=l?Math.min(.03,(n-l)/1000):.016;l=n;const o=x;for(let i=0;i<4;i++){v+=((t-x)*230-v*28)*d/4;x+=v*d/4}pp=x;pos(x);todos((o-x)*16);if(Math.abs(t-x)>.0008||Math.abs(v)>.01)pr=requestAnimationFrame(f);else{pp=t;pos(t)}};pr=requestAnimationFrame(f)};
 
 // ---------- entiende lo que se escribe o se dicta: día, hora, grupo y enlace ----------
@@ -773,18 +773,26 @@ const nada=e=>{if(e.cancelable)e.preventDefault()};
 if(dedos)for(const t of['gesturestart','gesturechange','dblclick'])document.addEventListener(t,nada,{passive:false});
 root.ondragstart=nada;
 let toque=null;
-root.addEventListener('touchstart',e=>{const t=e.touches[0];dedo=true;toque={y:t.clientY,o:e.target};if(e.touches.length>1||t.clientX<12)nada(e)},{passive:false});
+root.addEventListener('touchstart',e=>{const t=e.touches[0];dedo=true;toque={y:t.clientY,o:e.target};if(e.touches.length>1||t.clientX<16)nada(e)},{passive:false});
 // al arrastrar la página se guarda el teclado, como en las apps del iPhone
-root.addEventListener('touchmove',e=>{if(e.touches.length>1)return nada(e);const f=foco();if(f&&toque&&toque.o!==f&&Math.abs(e.touches[0].clientY-toque.y)>26&&toque.o.closest('.bd,.gi'))f.blur()},{passive:false});
+// en cuanto el gesto es de lado, Safari ya no puede quedárselo para desplazar la página
+root.addEventListener('touchmove',e=>{if(e.touches.length>1||g&&g.on)return nada(e);const f=foco();if(f&&toque&&toque.o!==f&&Math.abs(e.touches[0].clientY-toque.y)>26&&toque.o.closest('.bd,.gi'))f.blur()},{passive:false});
 for(const t of['touchend','touchcancel'])root.addEventListener(t,()=>{dedo=false;toque=null});
 // si el navegador dice cuánto deja libre el teclado, la app se ajusta a ese hueco
 if(dedos&&window.visualViewport){const V=visualViewport,a=()=>{const c=V.height<innerHeight-90&&V.scale<1.05;root.style.height=c?V.height+'px':'';root.style.transform=c&&V.offsetTop?`translateY(${V.offsetTop}px)`:'';altura();wake()};V.addEventListener('resize',a);V.addEventListener('scroll',a)}
 let g=null,mv=false,encampo=false;
 root.onmousedown=e=>{const t=e.target;if(!campo(t)&&!t.closest('label')&&t.closest('.acc,.bo,.kb,.dh .li')||t.closest('.enq button'))e.preventDefault();encampo=!!campo(t);if(encampo&&open&&t!==foco()&&det.contains(t)&&!t.closest('.fl'))veo(t,t.classList.contains('no')?e.clientY:undefined)};
-root.onpointerdown=e=>{mv=false;if(e.button)return;const t=e.target,m=t.closest('.bus,.pop,.fg,.kb')||t.closest('button,input')&&t.closest('.pt')?null:t.closest('.vis')?(t.closest('ul')?'v':null):t.closest('.pt')?'g':t.closest('[data-sw]')?'c':t.closest('.trk')?'t':t.closest('.det')&&(e.pointerType==='touch'||!campo(t))?'r':null;g=m?{m,x:e.clientX,y:e.clientY,p0:pp,l:e.clientX,t:e.timeStamp,d:0,v:0}:null};
-root.onpointermove=e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,ax=Math.abs(dx),ay=Math.abs(dy),V=g.m==='g'||g.m==='v';
- // hace falta un gesto claro: el doble de largo en su dirección que en la otra
- if(!g.on){if(ax<12&&ay<12)return;if(V?ay<ax*1.500||dy<0:ax<ay*1.800||g.m==='r'&&dx<0){g=null;return}g.on=mv=true;cancelAnimationFrame(pr);if(g.m==='r')foco()?.blur();try{root.setPointerCapture(e.pointerId)}catch{}}
+// un segundo dedo no interrumpe el gesto del primero; y si se perdió el final de un gesto, se remata antes de empezar otro
+root.onpointerdown=e=>{if(g&&g.on){if(!e.isPrimary)return;suelta(true)}mv=false;if(e.button)return;const t=e.target,m=t.closest('.bus,.pop,.fg,.kb')||t.closest('button,input')&&t.closest('.pt')?null:t.closest('.vis')?(t.closest('ul')?'v':null):t.closest('.pt')?'g':t.closest('[data-sw]')?'c':t.closest('.trk')?'t':t.closest('.det')&&(e.pointerType==='touch'||!campo(t))?'r':null;g=m?{m,id:e.pointerId,x:e.clientX,y:e.clientY,p0:pp,l:e.clientX,t:e.timeStamp,d:0,v:0}:null};
+root.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,ax=Math.abs(dx),ay=Math.abs(dy),V=g.m==='g'||g.m==='v';
+ // de lado o hacia abajo: gana la dirección que más avanza; si está muy igualado se espera un poco antes de decidir
+ if(!g.on){const m=Math.max(ax,ay);if(m<(V?12:8))return;
+  if(V?ay<ax*1.500||dy<0:g.m==='r'?ax<ay*1.300||dx<0:ay>ax*1.150){g=null;return}
+  if(!V&&g.m!=='r'&&ax<ay*1.150){if(m<18)return;if(ax<ay){g=null;return}}
+  // en el mes de hoy no hay nada más a la izquierda que Todo
+  if(g.m==='c'&&dx>0&&(dos?ini:mes)<=0)g.m='t';
+  g.on=mv=true;cancelAnimationFrame(pr);if(g.m==='t'){g.p0=pp;g.x=g.l=e.clientX;g.t=e.timeStamp}if(g.m==='r')foco()?.blur();try{root.setPointerCapture(e.pointerId)}catch{}
+  if(g.m==='t')return}
  const ve=V?dy:dx,dt=Math.max(1,e.timeStamp-g.t);g.v=((V?e.clientY:e.clientX)-g.l)/dt*.6+g.v*.4;
  if(g.m==='g'){g.d=Math.max(0,dy);root.classList.add('arrs');pan.style.transform=`translateY(${g.d}px)`}
  else if(g.m==='v'){g.d=Math.max(0,dy);const im=VI.querySelectorAll('img')[cual()];im.style.transform=`translateY(${g.d}px)`;VI.style.setProperty('--o',Math.max(.3,1-g.d/400))}
@@ -792,13 +800,15 @@ root.onpointermove=e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,ax=M
  else if(g.m==='c'){g.d=dx;$('.p1 .gr').style.transform=`translateX(${dx*.45}px)`}
  else{let p=g.p0-dx/root.clientWidth;if(p<0)p/=4;if(p>1)p=1+(p-1)/4;pp=p;pos(p);todos((e.clientX-g.l)*.07)}
  g.l=V?e.clientY:e.clientX;g.t=e.timeStamp};
-root.onpointerup=()=>{const q=g;g=null;if(!q||!q.on)return;setTimeout(()=>mv=false,60);
- if(q.m==='r'){det.style.transform='';if(q.d>110||q.v>.45&&q.d>30)cierra(q.d);else{an(det,[{transform:`translateX(${q.d}px)`},{transform:'none'}],420);det.style.boxShadow=''}}
- if(q.m==='g'){root.classList.remove('arrs');pan.offsetHeight;if(q.d>110)noGrupo();else pan.style.transform=''}
- if(q.m==='v'){VI.style.removeProperty('--o');if(q.d>90)noVe(q.d);else{const im=VI.querySelectorAll('img')[cual()];an(im,[{transform:im.style.transform},{transform:'none'}],380);im.style.transform=''}}
- if(q.m==='c'){if(Math.abs(q.d)>44)cambiaMes(q.d<0?1:-1);else{const e=$('.p1 .gr');an(e,[{transform:e.style.transform},{transform:'none'}],420);e.style.transform=''}}
- if(q.m==='t')irA(Math.abs(q.v||0)>.4?Math.max(0,Math.min(1,q.p0+(q.v<0?1:-1))):Math.round(Math.max(0,Math.min(1,pp))))};
-root.onpointercancel=()=>{const q=g;g=null;if(!q||!q.on)return;if(q.m==='t')irA(Math.round(Math.max(0,Math.min(1,pp))));if(q.m==='r')det.style.transform=det.style.boxShadow='';if(q.m==='c')$('.p1 .gr').style.transform='';if(q.m==='g'){root.classList.remove('arrs');pan.style.transform=''}if(q.m==='v'){VI.querySelectorAll('img').forEach(i=>i.style.transform='');VI.style.removeProperty('--o')}};
+// al soltar: un gesto rápido manda; si es lento, basta con haber movido la página una octava parte. corte = lo interrumpió el sistema
+const suelta=(corte,h)=>{const q=g;g=null;if(!q||!q.on)return;setTimeout(()=>mv=false,60);if(corte||h-q.t>120)q.v=0;
+ if(q.m==='t'){const d=pp-q.p0;irA(Math.abs(q.v)>.25?(q.v<0?1:0):Math.abs(d)>.13?(d>0?1:0):tab)}
+ if(q.m==='r'){det.style.transform='';if(!corte&&(q.d>90||q.v>.35&&q.d>24))cierra(q.d);else{an(det,[{transform:`translateX(${q.d}px)`},{transform:'none'}],420);det.style.boxShadow=''}}
+ if(q.m==='g'){root.classList.remove('arrs');pan.offsetHeight;if(!corte&&q.d>110)noGrupo();else pan.style.transform=''}
+ if(q.m==='v'){VI.style.removeProperty('--o');if(!corte&&q.d>90)noVe(q.d);else{const im=VI.querySelectorAll('img')[cual()];an(im,[{transform:im.style.transform},{transform:'none'}],380);im.style.transform=''}}
+ if(q.m==='c'){if(!corte&&(Math.abs(q.d)>44||Math.abs(q.v)>.3&&Math.abs(q.d)>20))cambiaMes(q.d<0?1:-1);else{const e=$('.p1 .gr');an(e,[{transform:e.style.transform},{transform:'none'}],420);e.style.transform=''}}};
+root.onpointerup=e=>{if(g&&e.pointerId===g.id)suelta(false,e.timeStamp)};
+root.onpointercancel=e=>{if(g&&e.pointerId===g.id)suelta(true)};
 {let y=0;PG[0].addEventListener('scroll',()=>{const d=PG[0].scrollTop-y;y=PG[0].scrollTop;todos(Math.max(-24,Math.min(24,d))*.075)},{passive:true})}
 root.onclick=e=>{const ec=encampo;encampo=false;if(e.target.matches('.otra input')){try{e.target.showPicker()}catch{}return}if(mv){mv=false;e.preventDefault();return}if(e.target.classList.contains('velo'))return ng?noGrupo():modo(false);const b=e.target.closest('button');if(!e.target.closest('.pop')&&!(b&&('pg'in b.dataset||'pm'in b.dataset)))popOff();
  // con el calendario de la fecha abierto, tocar en cualquier otro sitio lo cierra
