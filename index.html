@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#1a1a1f;--mu:#66646e;--ac:#0d6a72;--late:#b2321f;--suelo:#eaedec;--mue:cubic-bezier(.3,1.4,.5,1);--sal:cubic-bezier(.25,1,.35,1)}
+:root{color-scheme:light;--ink:#1a1a1f;--mu:#66646e;--ac:#1a1a1f;--hoy:#edb53a;--late:#b2321f;--suelo:#eaedec;--mue:cubic-bezier(.3,1.4,.5,1);--sal:cubic-bezier(.25,1,.35,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Instrument Sans",-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-radius:0}
@@ -221,17 +221,19 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 .vis svg{width:10px;margin:auto;display:block}
 /* deshacer */
 .to{position:absolute;left:16px;right:16px;bottom:88px;z-index:8;display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 18px;border-radius:23px;background:var(--ink);color:#fff;font-size:14px;transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .35s var(--sal),opacity .2s,visibility .35s}
-.to.v{transform:none;opacity:1;visibility:visible}.to button{height:46px;font-weight:700;color:#9fd6d8;padding-left:16px}
+.to.v{transform:none;opacity:1;visibility:visible}.to button{height:46px;font-weight:700;color:#f6cf74;padding-left:16px}
 
 /* grupo nuevo: nombre, color e icono */
 .velo{cursor:pointer;position:absolute;inset:0;z-index:6;background:#15292d52;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .pan{position:absolute;left:0;right:0;bottom:0;top:46px;z-index:7;background:#fff;border-radius:24px 24px 0 0;transform:translateY(103%);visibility:hidden;transition:transform .5s var(--sal),visibility .5s;display:flex;flex-direction:column;padding-top:16px}
 .cr .velo{opacity:1;visibility:visible}.ad .velo{opacity:.7;visibility:visible;z-index:3}.cr .pan{transform:none;visibility:visible}
-.ph.arrs .pan{transition:none}
+.ph.arrs .pan,.ph.arrs .bus{transition:none}
 .pan::before{content:"";position:absolute;top:9px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:#c9c8ce}
-.pt{flex:none;display:flex;align-items:center;height:44px;padding:0 20px;touch-action:none;cursor:grab}
-.pt span{flex:1;text-align:center;font-weight:700}.pt button{height:44px;min-width:66px;color:var(--mu)}
-.pt button:last-child{text-align:right;font-weight:700;color:var(--ac)}.pt button:disabled{color:#9a99a1;cursor:default}
+.pan{touch-action:none}.gi{touch-action:pan-y}.bus{touch-action:none}.lit,.dic{touch-action:pan-y}
+.pt{flex:none;position:relative;display:flex;align-items:center;height:44px;padding:0 66px;cursor:grab}
+.pt span{flex:1;text-align:center;font-weight:700}.pt button{position:absolute;right:12px;top:0;width:44px;height:44px;display:grid;place-items:center}.pt .ic{width:23px;height:23px;color:var(--late)}
+.pie{flex:none;display:flex;gap:10px;padding:10px 16px 18px;border-top:1px solid #e8eae9}.pie button{flex:1;height:50px;border-radius:25px;background:var(--suelo);font-weight:650;text-align:center}.pie [data-ok]{flex:1.700;background:var(--ink);color:#fff}.pie button:disabled{background:var(--suelo);color:#77757f;cursor:default}
+.tc .pie{padding:6px 16px 8px}.tc .pie button{height:44px}
 .nom{flex:none;display:flex;align-items:center;gap:16px;padding:10px 22px 14px}
 .nom .ic{width:58px;height:58px}
 .nom input{flex:1;height:50px;font-size:25px;font-weight:700;letter-spacing:-.02em}
@@ -244,7 +246,6 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 .gi .ic{width:31px;height:31px}
 .gi .bl{transition:fill .25s calc(var(--n)*7ms)}
 .gi [aria-pressed=true]{background:var(--suelo)}
-.bg{flex:none;height:54px;text-align:center;font-weight:600;border-top:1px solid #e8eae9;padding-bottom:8px}
 
 @media(max-width:860px){#ops{grid-template-columns:minmax(0,1fr);gap:26px;padding:16px 24px 40px}#tel{position:static}.ph{margin:7px auto}#inv li{grid-template-columns:minmax(0,1fr) 62px}#inv li p{grid-column:1;grid-row:2}}
 @media(max-width:500px){
@@ -265,7 +266,7 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 .go:active .t,.hd:active,.bk:active,.ba button:active,.acc button:active,.nx button:active,.mt button:active,.sug button:active{opacity:.5}
 @media(prefers-reduced-motion:reduce){.ph *{transition:none!important}}
 /* filtro por grupo, en la cabecera de Todo */
-.fg{flex:none;display:flex;max-width:270px;overflow-x:auto;scrollbar-width:none;margin-right:-4px}.fg::-webkit-scrollbar{display:none}
+.fg{flex:none;display:flex;max-width:230px;overflow-x:auto;scrollbar-width:none;margin-right:-4px}.fg::-webkit-scrollbar{display:none}
 .tt .fg button{flex:none;width:38px;height:34px;border-radius:12px}.tt .fg svg{width:24px}
 .fg.uno button:not([aria-pressed=true]) .bl{fill:transparent}.fg.uno button:not([aria-pressed=true]) .ic{color:#8b8994}
 .fg .ic,.fg .bl{transition:color .25s,fill .25s}
@@ -314,7 +315,7 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 .cx{flex:1;min-width:0;position:relative}.cx input{width:100%;padding-right:50px}.bus form .cx button{position:absolute;right:3px;top:3px;width:42px;height:42px;padding:0;display:grid;place-items:center;color:var(--ink)}.cx .ic{width:22px;height:22px}
 .dic{display:none;flex:1;min-width:0;max-height:112px;overflow-y:auto;padding:9px 0 5px 2px;font-size:19px;line-height:27px;font-weight:600;letter-spacing:-.01em;cursor:text;scrollbar-width:none}
 .dic i{font-style:normal;font-weight:400;font-size:16px;line-height:22px;color:var(--mu);display:block}
-.dic mark{background:none;color:var(--ac);box-shadow:inset 0 -2px 0 #0d6a7255}
+.dic mark{background:none;color:var(--ac);box-shadow:inset 0 -2px 0 #edb53a}
 .oye .cx{display:none}.oye .dic{display:block}.oye .bus form{align-items:flex-start}
 .oy:empty{display:none}.oy{padding:2px 8px 8px 0}.oy p{font-size:13.500px;line-height:19px;color:var(--mu);padding:4px 2px 2px}.oy svg{display:block;width:100%;height:40px;overflow:visible}.oy path{fill:none;stroke:var(--ac);stroke-width:2.200;stroke-linecap:round}
 .oy div{display:flex;gap:8px;padding-top:2px}.oy button{height:42px;padding:0 16px;border-radius:21px;background:var(--suelo);font-weight:600}.oy [data-mi]{background:var(--ink);color:#fff}
@@ -334,6 +335,52 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 .oy p button{display:inline;height:auto;padding:8px 4px;margin:-8px 0;background:none;color:var(--ac)}.oy p+div{padding-top:6px}.oy p:empty{display:none}.oy [data-sg]{background:var(--ink);color:#fff}
 .qd{position:relative}.qd:has(+.lit:not(:empty))::after{content:'';position:absolute;left:14px;top:28px;bottom:0;width:1.500px;background:var(--g)}
 .enl .fi2 [aria-pressed=true] .ic{color:var(--ink)}
+
+/* Hoy y Fijado: apuntes de grupos distintos, así que no cuelgan de un hilo; los une su bloque */
+.sec.blo{margin:0 -8px 10px;padding:2px 8px 7px;border-radius:18px;background:color-mix(in srgb,var(--hoy) 17%,#fff)}
+.sec.blo.pin{background:#f0f1f3}
+.blo .hd{height:40px}.blo .dn{padding-left:40px}
+/* hoy en el calendario: el número en su círculo, y en dos semanas también la casilla */
+.d.hoy{color:var(--ink)}.d.hoy span{width:32px;border-radius:50%;background:var(--hoy)}
+.vi{flex:none;display:flex;margin-right:4px;border-radius:12px;background:#dfe3e1;padding:2px}.tt .vi button{width:40px;height:32px;border-radius:10px;color:#5d5f64}.tt .vi svg{width:23px;height:23px;fill:currentColor}.vi .ma{opacity:.26}
+.tt .vi [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #1b3b4124}
+
+/* tramos de la lista del calendario: se pliegan como los grupos */
+.hoja .ap{display:flex;align-items:center;gap:6px;width:100%}.ap em{font-style:normal;font-weight:500}.ap svg{width:10px;margin-left:auto;margin-right:6px;transition:transform .3s var(--sal)}.ap[aria-expanded=false] svg{transform:rotate(-90deg)}
+/* buscar */
+.lu{margin-right:6px}.tt .lu svg{width:23px}
+.bsq{position:absolute;inset:0;z-index:4;background:#fff;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;border-radius:inherit}
+.bu .bsq{visibility:visible;opacity:1;transition:opacity .16s,visibility 0s}
+.bqc{flex:none;position:relative;display:flex;align-items:center;padding:12px 8px 8px 16px}.bqc svg{position:absolute;left:31px;width:20px;color:var(--mu);pointer-events:none}
+.bqc input{flex:1;height:46px;padding:0 14px 0 44px;font-size:17px;border-radius:23px;background:var(--suelo);-webkit-appearance:none;appearance:none}.bqc input::-webkit-search-cancel-button{display:none}
+.bqc button{height:46px;padding:0 10px 0 14px;font-weight:600;color:var(--mu)}
+.bqr{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;padding:0 16px 40px}.bqr::-webkit-scrollbar{display:none}
+.bqr h3{display:flex;align-items:center;gap:9px;height:38px;margin-top:6px;font-size:15px}.bqr h3 .ic{margin-left:5px}.bqr h3 em{font-style:normal;font-weight:500;color:var(--mu);font-size:14px}
+.bqr mark{background:color-mix(in srgb,var(--hoy) 48%,#fff);color:var(--ink);border-radius:4px;box-shadow:0 0 0 1.500px color-mix(in srgb,var(--hoy) 48%,#fff)}
+.bqr .vac{padding:14px 5px 4px}.nun{display:flex;align-items:center;gap:10px;height:46px;padding:0 5px;font-weight:650;max-width:100%}.nun svg{flex:none;width:18px}
+/* arrastrar un apunte */
+.r{transition:opacity .2s}.r.pre{opacity:.6}.r.sem{opacity:.38}
+.vuela{position:absolute;z-index:8;pointer-events:none;will-change:transform}.vuela .r{background:#fff;border-radius:14px;box-shadow:0 0 0 1px #1b3b4112,0 12px 30px #1b3b4138;padding-right:8px;--c:var(--g)}
+.hue .hu{flex:1;margin:4px 0 4px 2px;height:calc(var(--r0) - 8px);border-radius:10px;background:color-mix(in srgb,var(--g) 20%,#fff);display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;color:#3b3943}
+.dest>.cab .hd{background:color-mix(in srgb,var(--sc) 20%,#fff);border-radius:12px}.dest.pin>.cab .hd{background:#dfe1e5}.dest.hoy>.cab .hd{background:color-mix(in srgb,var(--hoy) 45%,#fff)}
+.bar{transition:opacity .2s}.arra .bar{opacity:0}.r{border-radius:12px}
+.d2 span{align-self:center}.d2.hoy span{width:28px;height:28px;line-height:28px;margin:1px 0 2px}
+.dos .d2.hoy{background:color-mix(in srgb,var(--hoy) 26%,#fff);box-shadow:inset 0 0 0 1.500px var(--hoy)}.dos .d2.hoy[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.bu .rsp{visibility:hidden}
+/* ---------- Claude ordena lo dicho ---------- */
+.alt{display:block;width:100%;height:38px;text-align:center;font-size:14px;font-weight:600;color:var(--ac)}.alt[hidden]{display:none}
+.ley{display:none;overflow-y:auto;padding:4px 10px 6px 4px;font-size:17px;line-height:25px;overscroll-behavior:contain;white-space:pre-wrap;overflow-wrap:anywhere}
+.cld .chs,.cld .qd,.cld .yas,.cld .lit{display:none}.cld .ley{display:block;height:var(--ex,170px)}.oye .cld .ley{display:none}
+.oye .cld .dic{max-height:calc(112px + var(--ex,170px));min-height:calc(40px + var(--ex,170px))}
+.pen .bus form .cx button,.pen .alt,.pen .oy{visibility:hidden}.pen .nu,.rsp.es p{animation:late 1.3s ease-in-out infinite alternate}@keyframes late{to{opacity:.5}}
+.rsp{position:absolute;left:10px;right:10px;bottom:84px;z-index:6;max-height:62%;display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:15px 8px 6px 16px;box-shadow:0 10px 40px #1b3b4138,0 0 0 1px #1b3b4110;transform:translateY(24px);opacity:0;visibility:hidden;transition:transform .42s var(--sal),opacity .22s,visibility .42s}
+.rsp.v{transform:none;opacity:1;visibility:visible}.rsp>div:first-child{overflow-y:auto;padding-right:8px;overscroll-behavior:contain}
+.rsp p{font-size:15.500px;line-height:21px}.rsp ul{margin:9px 0 2px}.rsp li button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;font-size:15px;line-height:19px;padding:4px 0}
+.rsp li .ic{width:20px;height:20px}.rsp li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}.rsp li em{flex:none;font-style:normal;font-size:13.500px;color:var(--mu)}.rsp li.bo1 span{text-decoration:line-through;color:var(--mu);font-weight:400}
+.rsp .ops{display:flex;flex-wrap:wrap;gap:7px;padding:9px 0 3px}.rsp .ops:empty{display:none}.rsp .ops button{min-height:40px;padding:8px 14px;border-radius:20px;background:var(--suelo);font-weight:600;font-size:14.500px;line-height:18px}
+.rsp .fin{display:flex;gap:4px;margin-left:-10px;border-top:1px solid #e8eae9;margin-top:7px;padding-top:2px}.rsp .fin button{height:44px;padding:0 10px;font-weight:600;font-size:15px;color:var(--ac)}.rsp .fin button:last-child{margin-left:auto;color:var(--ink)}
+.det .rsp,.ad .rsp,.cr .rsp{visibility:hidden}
+.tj .p0{padding-bottom:62%}
 </style><meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -346,14 +393,14 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 <link rel="manifest" href="manifest.webmanifest">
 <style>@media(max-width:500px){html{background:#fff}#ops{box-sizing:border-box;padding-top:env(safe-area-inset-top)!important;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 14px))!important}}</style>
 <style>
-@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 29 dic, 23:51";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
+@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 30 dic, 00:04";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
 #nueva{position:fixed;z-index:99;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 100px);display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:26px;background:#1b1a21;color:#fff;font:500 14px/18px "Instrument Sans",sans-serif;box-shadow:0 8px 24px #0003}
 #nueva span{flex:1}#nueva button{flex:none;height:36px;padding:0 14px;border:0;border-radius:18px;background:#fff;color:#1b1a21;font:inherit;font-weight:700}#nueva .x{background:none;color:#fff;padding:0 8px;font-weight:500}
 </style>
 <script>
 // Al abrir la app, o al volver a ella, mira si hay una versión más reciente.
 // Si aún no se ha tocado nada, se recarga sola; si no, avisa, porque al recargar se pierde lo apuntado.
-{const V='7aa8b3c09f';let usada=false,mirando=false,luego='';
+{const V='dbec729ba9';let usada=false,mirando=false,luego='';
 for(const e of['pointerdown','touchstart','keydown','input'])addEventListener(e,x=>{if(x.isTrusted)usada=true},{capture:true,passive:true});
 const pon=async v=>{try{sessionStorage.setItem('ver',v)}catch{}try{await fetch('./',{cache:'reload'})}catch{}location.replace('./?v='+v)};
 const avisa=v=>{if(document.getElementById('nueva'))return;const d=document.createElement('div');d.id='nueva';d.setAttribute('role','status');
@@ -476,41 +523,49 @@ const busca=(o,i,sup=[])=>{for(const s of o.s){if(s.id==i)return{s,l:o.s,sup};co
 const limpia=o=>{o.s=o.s.filter(s=>{limpia(s);return s.t.trim()||s.n.trim()||s.s.length});o.s.forEach(s=>s.t=s.t.trim()||'Sin título')};
 
 // ---------- armazón ----------
+const LUPA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.700"/><path d="M15.600 15.600l5 5"/></svg>';
 const root=document.getElementById('app'),FL=p=>`<svg viewBox="0 0 9 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`,IZ=FL('M7.500 1.500L1.500 8l6 6.500'),DE=FL('M1.500 1.500L7.500 8l-6 6.500'),DN='<svg viewBox="0 0 16 9" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 1.500L8 7.500l6.500-6"/></svg>',PTS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',MAS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M12 4.500v15M4.500 12h15"/></svg>',MA2=MAS.replace('2.600','1.900');
-root.innerHTML=`<div class="trk"><div class="pg p0"></div><div class="pg p1"></div></div><div class="bar"><div class="tabs" role="tablist"><div class="lt" aria-hidden="true"></div><button role="tab" data-tab="0" aria-label="Todo"></button><button role="tab" data-tab="1" aria-label="Calendario"></button></div><button class="mic" data-mi aria-label="Dictar un apunte" title="Dictar">${ico('micro','#6fb3b8')}</button><button class="mas" aria-label="Apuntar algo">${MAS}</button></div><div class="bus" role="dialog" aria-label="Apuntar algo" inert><form><div class="cx"><input id="nuevo" aria-label="Qué quieres apuntar" placeholder="Qué quieres apuntar" enterkeyhint="done" autocomplete="off"><button type="button" data-mi aria-label="Dictar">${ico('micro','#6fb3b8')}</button></div><div class="dic" aria-live="polite"></div><button type="button" data-ca>Cancelar</button></form><div class="oy"></div><div class="bo"><div class="chs"><div class="fi2 rg" role="group" aria-label="Grupo"></div><div class="fi2 rd" role="group" aria-label="Día"></div><div class="fi2 rh" role="group" aria-label="Hora"></div><button class="exp" data-exp>Cambiar</button></div><div class="qd"></div><div class="lit" role="group" aria-label="Lista"></div><button class="nu" data-nu></button><div class="yas"></div></div></div><div class="det" role="dialog" aria-label="Apunte"></div><div class="velo"></div><div class="pan" role="dialog" aria-label="Grupo"></div><div class="vis" hidden></div><div class="to" role="status"><span></span><button data-des>Deshacer</button></div><div class="kb" aria-hidden="true"></div><input type="file" id="fot" accept="image/*" multiple hidden>`;
-const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)],trk=$('.trk'),det=$('.det'),pan=$('.pan'),bus=$('.bus'),inp=$('#nuevo'),PG=$$('.pg'),rr=()=>root.getBoundingClientRect(),it=i=>borr&&borr.id==i?borr:L.find(x=>x.id==i),gr=id=>G.find(g=>g.id===id)||G[G.length-1],col=x=>PAL[gr(x.g).c][0],fila=id=>PG[tab].querySelector(`[data-i="${id}"]`);
-let borr=null,tab=0,open=0,from=null,sel=null,mes=0,slp=null,dos=false,ini=0,gf='',shut=new Set(G.map(g=>g.id)),ver=new Set;
+root.innerHTML=`<div class="trk"><div class="pg p0"></div><div class="pg p1"></div></div><div class="bar"><div class="tabs" role="tablist"><div class="lt" aria-hidden="true"></div><button role="tab" data-tab="0" aria-label="Todo"></button><button role="tab" data-tab="1" aria-label="Calendario"></button></div><button class="mic" data-mi aria-label="Dictar un apunte" title="Dictar">${ico('micro','var(--hoy)')}</button><button class="mas" aria-label="Apuntar algo">${MAS}</button></div><div class="bus" role="dialog" aria-label="Apuntar algo" inert><form><div class="cx"><input id="nuevo" aria-label="Qué quieres apuntar" placeholder="Qué quieres apuntar" enterkeyhint="done" autocomplete="off"><button type="button" data-mi aria-label="Dictar">${ico('micro','var(--hoy)')}</button></div><div class="dic" aria-live="polite"></div><button type="button" data-ca>Cancelar</button></form><div class="oy"></div><div class="bo"><div class="chs"><div class="fi2 rg" role="group" aria-label="Grupo"></div><div class="fi2 rd" role="group" aria-label="Día"></div><div class="fi2 rh" role="group" aria-label="Hora"></div><button class="exp" data-exp>Cambiar</button></div><div class="qd"></div><div class="lit" role="group" aria-label="Lista"></div><button class="nu" data-nu></button><div class="yas"></div></div></div><div class="bsq" role="dialog" aria-label="Buscar" inert><div class="bqc">${LUPA}<input id="bq" type="search" aria-label="Buscar" placeholder="Buscar en todo" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none"><button data-bx>Cancelar</button></div><div class="bqr"></div></div><div class="det" role="dialog" aria-label="Apunte"></div><div class="velo"></div><div class="pan" role="dialog" aria-label="Grupo"></div><div class="vis" hidden></div><div class="to" role="status"><span></span><button data-des>Deshacer</button></div><div class="kb" aria-hidden="true"></div><input type="file" id="fot" accept="image/*" multiple hidden>`;
+const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)],trk=$('.trk'),det=$('.det'),pan=$('.pan'),bus=$('.bus'),inp=$('#nuevo'),PG=$$('.pg'),rr=()=>root.getBoundingClientRect(),it=i=>borr&&borr.id==i?borr:L.find(x=>x.id==i),gr=id=>G.find(g=>g.id===id)||G[G.length-1],col=x=>PAL[gr(x.g).c][0],fila=id=>(root.classList.contains('bu')?root.querySelector('.bqr'):PG[tab]).querySelector(`[data-i="${id}"]`);
+let AR=null,plg=new Set,borr=null,tab=0,open=0,from=null,sel=null,mes=0,slp=null,dos=false,ini=0,gf='',shut=new Set(G.map(g=>g.id)),ver=new Set;
 let opt='',ple=new Set,act=0,nfi=false,fm=0;
 // con el dedo hay teclado en pantalla; en el ordenador se dibuja uno, para ver lo mismo
 const dedos=matchMedia('(pointer:coarse)').matches;let tecla=!dedos;
 
 // ---------- deshacer ----------
-let copia='',tm=0;
-const guarda=()=>copia=JSON.stringify([L,G,borr]),aviso=(t,des=true)=>{const o=$('.to');o.firstChild.textContent=t;o.lastChild.hidden=!des;o.classList.add('v');clearTimeout(tm);tm=setTimeout(()=>o.classList.remove('v'),4500)};
-const deshace=()=>{const[l,g,q]=JSON.parse(copia);if(open&&borr&&q)borr=q;$('.to').classList.remove('v');flip(()=>{L.splice(0,L.length,...l);G.splice(0,G.length,...g);if(gf&&!G.some(q=>q.id===gf))gf='';render()});if(open){if(it(open)){cabeza();flip(()=>cuerpo(),0,det)}else cierra()}else if(q){borr=q;abre(q.id)}};
+let copia='',tm=0,otra=null;
+const guarda=()=>copia=JSON.stringify([L,G,borr]),aviso=(t,des=true)=>{otra=null;const o=$('.to');o.firstChild.textContent=t;o.lastChild.hidden=!des;o.classList.add('v');clearTimeout(tm);tm=setTimeout(()=>o.classList.remove('v'),4500)};
+// lo que se cierra sin guardar también se puede recuperar
+const rescata=(fn,t='Descartado sin guardar')=>{aviso(t);otra=fn};
+const deshace=()=>{if(otra){const f=otra;otra=null;$('.to').classList.remove('v');return f()}const[l,g,q]=JSON.parse(copia);if(open&&borr&&q)borr=q;$('.to').classList.remove('v');flip(()=>{L.splice(0,L.length,...l);G.splice(0,G.length,...g);if(gf&&!G.some(q=>q.id===gf))gf='';render()});if(open){if(it(open)){cabeza();flip(()=>cuerpo(),0,det)}else cierra()}else if(q){borr=q;abre(q.id)}};
 
 // ---------- pintar las dos pestañas ----------
-const enHoy=x=>x.d!==null&&x.d<=0,donde=x=>enHoy(x)?'hoy':x.pin?'pin':gr(x.g).id,ord=(p,q)=>(p.d??999)-(q.d??999)||(p.h||'99').localeCompare(q.h||'99')||p.id-q.id;
+const enHoy=x=>x.d!==null&&x.d<=0,donde=x=>enHoy(x)?'hoy':x.pin?'pin':gr(x.g).id,ord=(p,q)=>(p.d??999)-(q.d??999)||(p.d===null?0:(p.h||'99').localeCompare(q.h||'99'))||(p.o??p.id)-(q.o??q.id);
 const COR='<svg class="cor" aria-hidden="true"><path/><g></g></svg>';
 const row=(x,p)=>{const v=vis(x),ds=x.x?'':x.n||v.map(a=>a.t).join(', '),f=x.x||x.d===null?'':x.d===0||p&&(x.d===1||sel!==null)?x.h:dl(x.d)+(x.h&&x.d>0?', '+x.h:''),u=!x.x&&url(x.u);
-return `<li class="r ${x.x?'x':''}" data-f="${p}-${x.id}" data-i="${x.id}" style="--g:${col(x)}"><button class="ck ${x.d===null?'nt':''}" data-ck="${x.id}" data-nd aria-label="${x.x?'Desmarcar':'Marcar'} ${esc(x.t)}" aria-pressed="${x.x}"><i></i></button><button class="go" data-go="${x.id}"><span class="t">${esc(x.t)}</span>${ds?`<small>${esc(ds)}</small>`:''}</button>${u?`<a class="m" href="${esc(u.href)}" target="_blank" rel="noopener">${esc(host(x.u))}</a>`:''}${v.length&&!x.x?`<span class="m">${v.filter(s=>s.x).length}/${v.length}</span>`:''}${x.p.length?`<img class="mi" src="${x.p[0]}" alt="Foto">`:''}${f?`<span class="m ${x.d<0?'late':x.d===0?'hoy':''}">${f}</span>`:''}${(p||!gf&&(donde(x)==='hoy'||donde(x)==='pin'))&&x.g!=='s'?ico(gr(x.g).i,col(x)).replace('aria-hidden="true"',`role="img" aria-label="${esc(gr(x.g).n)}"`):''}</li>`};
+return `<li class="r ${x.x?'x':''} ${AR&&AR.id===x.id?'sem':''}" data-f="${p}-${x.id}" data-i="${x.id}" style="--g:${col(x)}"><button class="ck ${x.d===null?'nt':''}" data-ck="${x.id}" data-nd aria-label="${x.x?'Desmarcar':'Marcar'} ${esc(x.t)}" aria-pressed="${x.x}"><i></i></button><button class="go" data-go="${x.id}"><span class="t">${esc(x.t)}</span>${ds?`<small>${esc(ds)}</small>`:''}</button>${u?`<a class="m" href="${esc(u.href)}" target="_blank" rel="noopener">${esc(host(x.u))}</a>`:''}${v.length&&!x.x?`<span class="m">${v.filter(s=>s.x).length}/${v.length}</span>`:''}${x.p.length?`<img class="mi" src="${x.p[0]}" alt="Foto">`:''}${f?`<span class="m ${x.d<0?'late':x.d===0?'hoy':''}">${f}</span>`:''}${(p||!gf&&(donde(x)==='hoy'||donde(x)==='pin'))&&x.g!=='s'?ico(gr(x.g).i,col(x)).replace('aria-hidden="true"',`role="img" aria-label="${esc(gr(x.g).n)}"`):''}</li>`};
+// mientras se arrastra un apunte, su hueco sale colgado donde va a quedar
+const conHueco=(a,k)=>{if(!AR||AR.k!==k||AR.ix<0)return a.map(x=>row(x,0)).join('');const x=it(AR.id),h=`<li class="r hue" data-f="hue" style="--g:${k==='hoy'||k==='pin'?col(x):PAL[gr(k).c][0]}"><span class="ck ${x.d===null&&k!=='hoy'?'nt':''}" data-nd><i></i></span><span class="hu">${x.d!==null&&x.d>0&&k!=='hoy'?dl(x.d)+(x.h?', '+x.h:''):''}</span></li>`;let o='',n=0;a.forEach(y=>{if(y.id!==x.id){if(n===AR.ix)o+=h;n++}o+=row(y,0)});return n<=AR.ix?o+h:o};
 const sec=(k,n,ic,c,ex='')=>{const l=L.filter(x=>donde(x)===k&&(!gf||x.g===gf)),a=l.filter(x=>!x.x).sort(ord),d=l.filter(x=>x.x),sh=shut.has(k),v=ver.has(k),mio=G.some(g=>g.id===k&&k!=='s');if(!l.length&&!mio)return'';
-return `<section class="sec" data-key="${k}" data-done="${v||sh?0:d.length}" style="--sc:${c}">${COR}<div class="cab" data-f="h${k}"><button class="hd" data-sh="${k}" aria-expanded="${!sh}">${ico(ic)}${esc(n)} <em>${ex||a.length||(d.length?'todo hecho':0)}</em></button>${mio&&!sh?`<button class="ed" data-ed="${k}" aria-label="Editar ${esc(n)}">Editar</button>`:''}</div><ul>${sh?'':a.map(x=>row(x,0)).join('')+(v?d.map(x=>row(x,0)).join(''):'')}</ul>${!sh&&!l.length?'<p class="vac">Nada todavía. Añade algo con el +.</p>':''}${d.length&&!sh?`<button class="dn" data-ver="${k}" data-f="d${k}" style="${v?'':`padding-block:${4+Math.min(8,d.length)*3}px`}">${v?'Ocultar hechos':d.length===1?'1 hecho':d.length+' hechos'}</button>`:''}</section>`};
+const blo=k==='hoy'||k==='pin';
+return `<section class="sec ${blo?'blo '+k:''} ${AR&&AR.k===k&&k!==AR.k0?'dest':''}" data-key="${k}" data-done="${v||sh?0:d.length}" style="--sc:${c}">${blo?'':COR}<div class="cab" data-f="h${k}"><button class="hd" data-sh="${k}" aria-expanded="${!sh}">${ico(ic)}${esc(n)} <em>${ex||a.length||(d.length?'todo hecho':0)}</em></button>${mio&&!sh?`<button class="ed" data-ed="${k}" aria-label="Editar ${esc(n)}">Editar</button>`:''}</div><ul>${sh?'':conHueco(a,k)+(v?d.map(x=>row(x,0)).join(''):'')}</ul>${!sh&&!l.length?'<p class="vac">Nada todavía. Añade algo con el +.</p>':''}${d.length&&!sh?`<button class="dn" data-ver="${k}" data-f="d${k}" style="${v||blo?'':`padding-block:${4+Math.min(8,d.length)*3}px`}">${v?'Ocultar hechos':d.length===1?'1 hecho':d.length+' hechos'}</button>`:''}</section>`};
 // rejilla de un mes: la usan la pestaña Calendario y la fecha de un apunte
 const rejilla=(ms,on,k)=>{const h=H0(),m=new Date(h.getFullYear(),h.getMonth()+ms,1,12),ini=(m.getDay()+6)%7,n=Math.ceil((ini+new Date(m.getFullYear(),m.getMonth()+1,0).getDate())/7)*7;let c='',at=null;
 for(let i=0;i<n;i++){const d=new Date(m.getFullYear(),m.getMonth(),1-ini+i,12),o=dif(d),l=k==='d'?L.filter(x=>!x.x&&x.d===o).sort(ord):[],gs=[...new Set(l.map(x=>col(x)))].slice(0,4);if(o===on)at=[i%7,i/7|0];c+=`<button class="d ${d.getMonth()!==m.getMonth()?'ot':''} ${o?'':'hoy'}" data-${k}="${o}"${k==='d'?` data-f="c${o}"`:''} aria-pressed="${on===o}" aria-label="${largo(o)}${k==='d'?`, ${l.length===1?'1 apunte':l.length+' apuntes'}`:''}"><span>${d.getDate()}</span>${k==='d'?`<u>${gs.map(g=>`<i style="--g:${g}"></i>`).join('')}</u>`:''}</button>`}
 return{m,at,c,wk:`<div class="wk">${[...'LMXJVSD'].map(x=>`<span>${x}</span>`).join('')}</div>`}};
 const TRA=[['Atrasado',n=>n<0],['Hoy',n=>n===0],['Mañana',n=>n===1],['Próximos 7 días',n=>n>1&&n<8],['Más adelante',n=>n>7]];
+// cada icono es la vista en pequeño: el mes, muchos días con su punto; dos semanas, menos días y con renglones
+const VMES=`<svg viewBox="0 0 24 24" aria-hidden="true">${[0,1,2,3].map(y=>[0,1,2,3,4].map(x=>`<rect x="${2.500+x*4}" y="${4+y*4.300}" width="3" height="3" rx="1"/>`).join('')).join('')}</svg>`,VDOS=`<svg viewBox="0 0 24 24" aria-hidden="true">${[0,1].map(y=>[0,1,2].map(x=>`<rect class="ma" x="${1.800+x*7.100}" y="${2.600+y*10.200}" width="6" height="8.800" rx="1.600"/><rect x="${3+x*7.100}" y="${4.200+y*10.200}" width="3.600" height="1.900" rx=".9"/>${(x+y)%2?'':`<rect x="${3+x*7.100}" y="${7.200+y*10.200}" width="3.600" height="1.900" rx=".9"/>`}`).join('')).join('')}</svg>`;
 // dos semanas: los mismos días, con sitio para leer qué hay en cada uno
 const lun=()=>-((H0().getDay()+6)%7);
 const quince=()=>{const a=dia(lun()+ini),b=dia(lun()+ini+13);let c='';for(let i=0;i<14;i++){const o=lun()+ini+i,d=dia(o),l=L.filter(x=>!x.x&&x.d===o).sort(ord),k=l.length>3?2:3,li=[4,4,3,2][Math.min(3,l.length)];c+=`<button class="d d2 ${o?'':'hoy'}" data-d="${o}" data-f="c${o}" aria-pressed="${sel===o}" aria-label="${largo(o)}${l.length?': '+esc(l.map(x=>x.t).join(', ')):', nada'}"><span>${d.getDate()}</span>${l.slice(0,k).map(x=>`<b style="--g:${col(x)};-webkit-line-clamp:${li}">${esc(x.t)}</b>`).join('')}${l.length>k?`<em>${l.length-k} más</em>`:''}</button>`}
 return{t:`${a.getDate()}${a.getMonth()===b.getMonth()?'':' '+MO[a.getMonth()]} a ${b.getDate()} ${MO[b.getMonth()]}`,c}};
 const cald=()=>{const q=dos&&quince(),{m,at,c,wk}=rejilla(mes,sel===null&&!mes?0:sel,'d'),l=L.filter(x=>!x.x&&x.d!==null&&(sel===null||x.d===sel)).sort(ord),le=Math.abs(m-H0())>330*864e5;
-return{at:q?null:at,html:`<div class="arr"><h2 class="tt"><span>${q?q.t:MES[m.getMonth()]+(le?` <em>${m.getFullYear()}</em>`:'')}</span>${(q?ini:mes)?'<button class="ay" data-ay>Hoy</button>':''}<button class="ay" data-dos aria-label="${q?'Ver el mes entero':'Ampliar a dos semanas'}">${q?'Mes':'2 semanas'}</button><button data-mes="-1" aria-label="${q?'Dos semanas antes':'Mes anterior'}">${IZ}</button><button data-mes="1" aria-label="${q?'Dos semanas después':'Mes siguiente'}">${DE}</button></h2><div class="cal ${q?'dos':''}" data-sw><i class="sl" ${q||!at?'hidden':''}></i>${wk}<div class="gr">${q?q.c:c}</div></div></div><section class="hoja" data-f="hoja">${sel===null?'':`<div class="cab"><div class="hd">${largo(sel)} <em>${l.length||''}</em></div><button class="ed" data-todo>Ver todo</button></div>`}${sel===null?TRA.map(([t,q])=>[t,l.filter(x=>q(x.d))]).filter(a=>a[1].length).map(([t,a])=>`<h3 class="ap ${t==='Atrasado'?'late':''}" data-f="t${t}">${t}</h3><ul>${a.map(x=>row(x,1)).join('')}</ul>`).join(''):`<ul>${l.map(x=>row(x,1)).join('')}</ul>`}${l.length?'':`<p class="vac">${sel===null?'Nada con fecha.':'Nada para este día. Añade algo con el +.'}</p>`}</section>`}};
+return{at:q?null:at,html:`<div class="arr"><h2 class="tt"><span>${q?q.t:MES[m.getMonth()]+(le?` <em>${m.getFullYear()}</em>`:'')}</span>${(q?ini:mes)?'<button class="ay" data-ay>Hoy</button>':''}<div class="vi" role="group" aria-label="Vista"><button data-vi="0" aria-pressed="${!q}" aria-label="Ver el mes" title="Mes">${VMES}</button><button data-vi="1" aria-pressed="${!!q}" aria-label="Ver dos semanas con detalle" title="Dos semanas">${VDOS}</button></div><button data-mes="-1" aria-label="${q?'Dos semanas antes':'Mes anterior'}">${IZ}</button><button data-mes="1" aria-label="${q?'Dos semanas después':'Mes siguiente'}">${DE}</button></h2><div class="cal ${q?'dos':''}" data-sw><i class="sl" ${q||!at?'hidden':''}></i>${wk}<div class="gr">${q?q.c:c}</div></div></div><section class="hoja" data-f="hoja">${sel===null?'':`<div class="cab"><div class="hd">${largo(sel)} <em>${l.length||''}</em></div><button class="ed" data-todo>Ver todo</button></div>`}${sel===null?TRA.map(([t,q])=>[t,l.filter(x=>q(x.d))]).filter(a=>a[1].length).map(([t,a])=>`<button class="ap ${t==='Atrasado'?'late':''}" data-f="t${t}" data-tr="${t}" aria-expanded="${!plg.has(t)}">${t} <em>${a.length}</em>${DN}</button><ul>${plg.has(t)?'':a.map(x=>row(x,1)).join('')}</ul>`).join(''):`<ul>${l.map(x=>row(x,1)).join('')}</ul>`}${l.length?'':`<p class="vac">${sel===null?'Nada con fecha.':'Nada para este día. Añade algo con el +.'}</p>`}</section>`}};
 // al ampliar, las dos semanas crecen desde su sitio en el mes
 const amplia=()=>{const d0=sel??(dos?lun()+ini+6:mes?dif(new Date(H0().getFullYear(),H0().getMonth()+mes,1,12)):0);if(dos){const d=dia(ini===0&&sel===null?0:d0);mes=(d.getFullYear()-H0().getFullYear())*12+d.getMonth()-H0().getMonth()}else ini=Math.floor((d0-lun())/7)*7;slp=null;PG[1].scrollTop=0;flip(()=>{dos=!dos;render()},'c'+d0)};
 const render=()=>{const y=PG.map(p=>p.scrollTop),h=H0(),g=gf&&gr(gf);
- PG[0].innerHTML=`<h2 class="tt"><span>${g?esc(g.n):'Todo'}</span><div class="fg ${gf?'uno':''}" role="group" aria-label="Ver solo un grupo">${G.filter(q=>q.id!=='s').map(q=>`<button data-gf="${q.id}" aria-pressed="${gf===q.id}" aria-label="${gf===q.id?'Ver todo':'Ver solo '+esc(q.n)}" title="${esc(q.n)}">${ico(q.i,PAL[q.c][0])}</button>`).join('')}</div></h2>${sec('hoy','Hoy','sol','#0d6a72',`${WL[h.getDay()].toLowerCase()} ${h.getDate()} ${MO[h.getMonth()]}`)}${sec('pin','Fijado','pin','#8b8994')}${G.filter(q=>!gf||q.id===gf).map(q=>sec(q.id,q.n,q.i,PAL[q.c][0])).join('')}${gf?'':`<button class="ng" data-ng data-f="ng">${MA2}Grupo nuevo</button>`}`;
+ PG[0].innerHTML=`<h2 class="tt"><span>${g?esc(g.n):'Todo'}</span><button class="lu" data-lu aria-label="Buscar" title="Buscar">${LUPA}</button><div class="fg ${gf?'uno':''}" role="group" aria-label="Ver solo un grupo">${G.filter(q=>q.id!=='s').map(q=>`<button data-gf="${q.id}" aria-pressed="${gf===q.id}" aria-label="${gf===q.id?'Ver todo':'Ver solo '+esc(q.n)}" title="${esc(q.n)}">${ico(q.i,PAL[q.c][0])}</button>`).join('')}</div></h2>${sec('hoy','Hoy','sol','var(--hoy)',`${WL[h.getDay()].toLowerCase()} ${h.getDate()} ${MO[h.getMonth()]}`)}${sec('pin','Fijado','pin','#8b8994')}${G.filter(q=>!gf||q.id===gf).map(q=>sec(q.id,q.n,q.i,PAL[q.c][0])).join('')}${gf?'':`<button class="ng" data-ng data-f="ng">${MA2}Grupo nuevo</button>`}`;
  const c=cald();PG[1].innerHTML=c.html;PG.forEach((p,i)=>p.scrollTop=y[i]);
  const sl=$('.sl');if(c.at){const T=a=>`translate(${a[0]*100}%,${a[1]*44}px)`;sl.style.transform=T(c.at);if(slp&&(slp[0]!==c.at[0]||slp[1]!==c.at[1]))an(sl,[{transform:T(slp)},{transform:T(c.at)}],520)}slp=c.at;wake()};
 // las filas viajan de donde estaban a donde van, siempre respecto a lo que las contiene
@@ -521,14 +576,14 @@ const flip=(fn,id,en)=>{const b={},top=e=>e.getBoundingClientRect().top,rel=e=>{
 const ST={};let aw=0,raf=0,lt=0;
 const wake=(ms=400)=>{if(calm){clearTimeout(raf);dibuja(0);raf=setTimeout(()=>dibuja(0),50);return}aw=Math.max(aw,performance.now()+ms);if(!raf){lt=0;raf=requestAnimationFrame(paso)}};
 const est=k=>ST[k]||(ST[k]={a:0,v:0,h:new Float32Array(64),p:0,ty:null,f:[]}),empuja=(k,v)=>{est(k).v+=v;wake()},todos=v=>{for(const k in ST)ST[k].v+=v;wake()};
-const dibuja=dt=>{let e=0;const base=open?det:PG[0],mov={},S=[...base.querySelectorAll('.sec')].map(s=>{const r=s.getBoundingClientRect(),c=b=>{const q=b.getBoundingClientRect();return{b,x:q.left-r.left+q.width/2+16,y:q.top-r.top+q.height/2}},pa=s.dataset.pa&&s.parentElement.querySelector('.ck');const hi=s.querySelector(':scope>div>.hd .ic');return{s,cab:hi&&Math.round(hi.getBoundingClientRect().bottom-r.top+2),pa:pa&&c(pa),nd:[...s.querySelectorAll('[data-nd]')].filter(b=>b.closest('.sec')===s).map(c)}});
+const dibuja=dt=>{let e=0;const base=open?det:PG[0],mov={},S=[...base.querySelectorAll('.sec:not(.blo)')].map(s=>{const r=s.getBoundingClientRect(),c=b=>{const q=b.getBoundingClientRect();return{b,x:q.left-r.left+q.width/2+16,y:q.top-r.top+q.height/2}},pa=s.dataset.pa&&s.parentElement.querySelector('.ck');const hi=s.querySelector(':scope>div>.hd .ic');return{s,cab:hi&&Math.round(hi.getBoundingClientRect().bottom-r.top+2),pa:pa&&c(pa),nd:[...s.querySelectorAll('[data-nd]')].filter(b=>b.closest('.sec')===s).map(c)}});
  for(const{s,cab,nd,pa}of S){const y0=cab?cab:pa&&nd.length?nd[0].y-9:-4,x0=cab||!nd.length?33:nd[0].x,q=est(s.dataset.key),D=+s.dataset.done,n=nd.length,goal=n||D?(n?nd[n-1].y:y0)+(cab?14:2)+(D?Math.min(8,D)*8+4:0):y0;
   if(q.ty===null||!dt)q.ty=dt?y0:goal;
   for(let t=dt;t>1e-4;t-=1/120){const d=1/120;q.ty+=(goal-q.ty)*Math.min(1,d*13);q.v+=(-46*q.a-3.800*q.v)*d;q.v=Math.max(-9,Math.min(9,q.v));q.a+=q.v*d;q.p=(q.p+1)%64;q.h[q.p]=q.a;
    q.f=q.f.filter(b=>{b.v+=(620-b.v*1.500)*d;b.y+=b.v*d;if(b.y>=q.ty-4){q.v+=1.300;return false}return true})}
   e=Math.max(e,Math.abs(q.a)*20,Math.abs(q.v)*3,Math.abs(goal-q.ty),q.f.length*9);
   const len=Math.max(1,q.ty-y0),amp=Math.min(pa?2.500:5.500,len/26),X=y=>{const u=Math.max(0,Math.min(1,(y-y0)/len)),k=q.h[(q.p-Math.round(u*30)+64)%64];return x0+Math.tanh(k*1.200)*amp*Math.pow(u,1.300)};
-  let P='';if(len>2){const N=Math.max(3,Math.ceil(len/14));for(let i=0;i<=N;i++){const y=y0+len*i/N;P+=(i?'L':'M')+X(y).toFixed(2)+','+y.toFixed(1)}
+  let P='';if(len>2){const N=Math.max(3,Math.ceil(len/(AR?5:14)));const ro=nd.find(o=>o.b.parentElement.classList.contains('sem'));let sal=true;for(let i=0;i<=N;i++){const y=y0+len*i/N;if(ro&&Math.abs(y-ro.y)<15){sal=true;continue}P+=(sal?'M':'L')+X(y).toFixed(2)+','+y.toFixed(1);sal=false}
    // el hilo fino sale del círculo del que cuelga
    if(pa){const px=pa.x+(mov[s.dataset.pa]||0),h=y0-pa.y;P=`M${px.toFixed(2)},${pa.y.toFixed(1)}C${px.toFixed(2)},${(pa.y+h*.7).toFixed(1)} ${x0},${(y0-h*.55).toFixed(1)} ${x0},${y0.toFixed(1)}`+P.slice(P.indexOf('L'))}}
   const c=s.querySelector('.cor');c.firstChild.setAttribute('d',P);let cs='';if(cab)for(let i=0,k=Math.min(8,D-q.f.length);i<k;i++)cs+=`<circle cx="${X(q.ty-i*8)}" cy="${q.ty-i*8}" r="4.200"/>`;for(const b of q.f)cs+=`<circle cx="${X(b.y)}" cy="${b.y}" r="5.500" style="fill:${b.c}"/>`;if(c.lastChild.innerHTML||cs)c.lastChild.innerHTML=cs;
@@ -655,11 +710,13 @@ let KB=0;const suelta1=(()=>{try{return top===self}catch{return false}})();
 const libre=b=>!conTec()?b.bottom:!dedos?Math.min(b.bottom,rr().bottom-$('.kb').offsetHeight):root.style.height?b.bottom:Math.min(b.bottom,innerHeight-(KB||innerHeight*(suelta1?.42:.5))-(suelta1?46:0));
 // si lo que tocas ya se ve, no se mueve nada; si lo taparía el teclado, sube solo lo justo
 const veo=(e,yy)=>{const o=bd();if(!o||!e)return;const b=o.getBoundingClientRect(),a=yy===undefined?sin(e,o,b):{top:yy-16,bottom:yy+16},fl=e.closest('.dl')&&o.querySelector('.fl'),ar=b.top+(fl&&!fl.contains(e)?fl.offsetHeight:0)+4,ab=libre(b)-10,d=a.bottom>ab?Math.min(a.bottom-ab,a.top-ar):a.top<ar?a.top-ar:0;if(Math.abs(d)<2)return;if(d>0&&libre(b)<b.bottom-1){o.style.setProperty('--tp',b.bottom-libre(b)+'px');o.classList.add('tec')}desliza(o,d)};
-const deDonde=()=>tab?'Calendario':gf?esc(gr(gf).n):'Todo';
+const deDonde=()=>enB()?'Búsqueda':tab?'Calendario':gf?esc(gr(gf).n):'Todo';
 const cabeza=()=>{const x=it(open);det.querySelector('.dh').innerHTML=borr?`<button class="bk cn" data-x>Cancelar</button><s></s><button class="ib" data-pin aria-pressed="${x.pin}" aria-label="Fijar arriba y en el widget">${ico('pin',col(x))}</button><button class="li" data-li>Listo</button><button class="okb" data-okb>Añadir</button>`:`<button class="bk" data-x aria-label="Volver a ${deDonde()}">${IZ}<span>${deDonde()}</span></button><s></s><button class="ib" data-pin aria-pressed="${x.pin}" aria-label="Fijar arriba y en el widget">${ico('pin',col(x))}</button><button class="ib" data-pm aria-haspopup="true" aria-label="Más opciones">${PTS}</button><button class="li" data-li>Listo</button>`};
 const cierraFe=()=>flip(()=>{opt='';det.querySelector('.fe')?.remove();det.querySelector('.wh')?.setAttribute('aria-expanded',false);edita();const f=foco();if(f)veo(f)},'wh',det);
 const campo=e=>e&&/^(INPUT|TEXTAREA)$/.test(e.tagName)&&e.type!=='file'?e:null,foco=()=>campo(document.activeElement);
-const edita=()=>{const f=foco();det.querySelector('.dh')?.classList.toggle('edi',!!open&&(!!f&&det.contains(f)||opt==='d'));$('.kb').classList.toggle('v',tecla&&!!f&&root.contains(f)&&!/time|date/.test(f.type))};
+const edita=()=>{const f=foco();det.querySelector('.dh')?.classList.toggle('edi',!!open&&(!!f&&det.contains(f)||opt==='d'));$('.kb').classList.toggle('v',tecla&&!!f&&root.contains(f)&&!/time|date/.test(f.type));
+ // con el nombre del grupo a medio escribir, Crear y Cancelar quedan por encima del teclado
+ pan.style.paddingBottom=f&&f.id==='ngn'&&conTec()&&!root.style.height&&!(dedos&&suelta1)?(dedos?KB||innerHeight*.5:$('.kb').offsetHeight)+'px':''};
 const BA=(q,i,t)=>`<button data-b="${q}">${ico(i)}${t}</button>`;
 const abre=id=>{if(open)return;const x=it(id),li=fila(id)||bus,R=rr(),a=li.getBoundingClientRect(),t=li.querySelector('.t,.dic:not(:empty),input'),tr=t.getBoundingClientRect();open=id;opt='';act=0;nfi=false;fm=0;$('.to').classList.remove('v');
  det.getAnimations().forEach(q=>q.cancel());det.style.cssText='';det.innerHTML=`<div class="dh"></div><div class="bd"></div><div class="ba">${BA('li','lista','Lista')}${BA('fo','foto','Foto')}${BA('en','link','Enlace')}</div>`;
@@ -669,7 +726,7 @@ const abre=id=>{if(open)return;const x=it(id),li=fila(id)||bus,R=rr(),a=li.getBo
  for(const k in ST)if(/^[se]\d/.test(k))delete ST[k];wake(1300);if(x.s.length)setTimeout(()=>mueve(5),calm?0:120)};
 const mueve=v=>{det.querySelectorAll('.sec').forEach(s=>est(s.dataset.key).v+=s.dataset.pa?v*.8:v);wake()};
 // al volver con el botón, el apunte se recoge en su fila; al deslizar, sale por donde lo llevas
-const cierra=async x0=>{const x=it(open);if(borr){if(borr.t.trim()||borr.n.trim()||borr.s.length||borr.p.length||borr.u){guarda();setTimeout(()=>aviso('Descartado sin guardar'),calm?0:260)}borr=null}if(x){limpia(x);x.t=x.t.trim()||'Sin título';if(!url(x.u))x.u=''}popOff();foco()?.blur();open=0;opt='';edita();render();const li=x&&fila(x.id),R=rr();if(li){aLaVista(li,true);const a=li.getBoundingClientRect();from={top:Math.max(0,a.top-R.top),bot:Math.max(0,R.bottom-a.bottom)}}else from={top:R.height*.4,bot:R.height*.4};trk.inert=$('.bar').inert=false;det.style.pointerEvents='none';
+const cierra=async x0=>{const x=it(open);if(borr){if(borr.t.trim()||borr.n.trim()||borr.s.length||borr.p.length||borr.u){guarda();setTimeout(()=>aviso('Descartado sin guardar'),calm?0:260)}borr=null}if(x){limpia(x);x.t=x.t.trim()||'Sin título';if(!url(x.u))x.u=''}popOff();foco()?.blur();open=0;opt='';edita();render();if(enB())pintaB();const li=x&&fila(x.id),R=rr();if(li){aLaVista(li,true);const a=li.getBoundingClientRect();from={top:Math.max(0,a.top-R.top),bot:Math.max(0,R.bottom-a.bottom)}}else from={top:R.height*.4,bot:R.height*.4};trk.inert=$('.bar').inert=enB();det.style.pointerEvents='none';
  await an(det,x0?[{transform:`translateX(${x0}px)`},{transform:`translateX(${R.width+20}px)`}]:[{clipPath:'inset(0px 0px 0px round 20px)',opacity:1},{opacity:1,offset:.7},{clipPath:`inset(${from.top}px 8px ${from.bot}px round 16px)`,opacity:0}],x0?260:320,'cubic-bezier(.3,.8,.3,1)',{fill:'forwards'}).finished.catch(()=>{});if(open)return;det.classList.remove('on');det.getAnimations().forEach(a=>a.cancel());det.style.cssText='';det.innerHTML='';if(li&&li.isConnected)an(li,[{backgroundColor:col(x)+'2e'},{backgroundColor:col(x)+'00'}],700,'ease')};
 // marcar arriba marca lo de dentro; desmarcar dentro desmarca lo de arriba. Se cambia en el sitio, sin volver a pintar
 const sinc=()=>{const x=it(open);det.querySelector('.tl').classList.toggle('x',x.x);det.querySelector('[data-dk]').setAttribute('aria-pressed',x.x);hondo(x.s,s=>{const e=det.querySelector(`[data-e="${s.id}"]>.s`);if(!e)return;e.classList.toggle('x',s.x);e.firstChild.setAttribute('aria-pressed',s.x);const c=e.querySelector('.ct');if(c&&!s.s.length)c.remove();else if(c)c.firstChild.textContent=cuenta(s.s);else if(s.s.length)e.insertAdjacentHTML('beforeend',plegar(s))});const v=vis(x),c=det.querySelector('[data-cu]');if(c)c.textContent=`${v.filter(s=>s.x).length} de ${v.length}`;det.querySelectorAll('.hil').forEach(h=>{const e=h.querySelector('[data-gc]');if(e)e.textContent=cuenta(v.filter(s=>s.g===h.dataset.g))})};
@@ -718,9 +775,9 @@ const noVe=async(y=0)=>{if(VI.hidden)return;const i=cual(),T=crece(i),im=VI.quer
 // ---------- acciones ----------
 const marca=async id=>{const x=it(id),li=fila(id);if(!x||!li||li.classList.contains('go1'))return;const k=donde(x);
  if(x.x){flip(()=>{x.x=false;if(!L.some(y=>y.x&&donde(y)===k))ver.delete(k);render()},tab+'-'+id);return}
- guarda();li.classList.add('go1');const y=li.offsetTop+li.offsetHeight/2;await wait(260);flip(()=>{x.x=true;if(!tab&&!ver.has(k)&&!calm)est(k).f.push({y,v:0,c:col(x)});render()},tab+'-'+id);aviso('Hecho: '+x.t);if(!tab){empuja(k,4.500);setTimeout(()=>selloDe(k),calm?0:220)}};
+ guarda();li.classList.add('go1');const y=li.offsetTop+li.offsetHeight/2;await wait(260);flip(()=>{x.x=true;if(!tab&&!ver.has(k)&&!calm&&k!=='hoy'&&k!=='pin')est(k).f.push({y,v:0,c:col(x)});render()},tab+'-'+id);aviso('Hecho: '+x.t);if(!tab){empuja(k,4.500);setTimeout(()=>selloDe(k),calm?0:220)}};
 // desplaza solo la página del teléfono, nunca lo de fuera
-const aLaVista=(e,ya)=>{if(!e)return;const p=PG[tab],a=e.getBoundingClientRect(),b=p.getBoundingClientRect(),d=a.top<b.top+20?a.top-b.top-60:a.bottom>b.bottom-146?a.bottom-b.bottom+160:0;if(d)p.scrollBy({top:d,behavior:calm||ya?'auto':'smooth'})};
+const aLaVista=(e,ya)=>{if(!e||enB())return;const p=PG[tab],a=e.getBoundingClientRect(),b=p.getBoundingClientRect(),d=a.top<b.top+20?a.top-b.top-60:a.bottom>b.bottom-146?a.bottom-b.bottom+160:0;if(d)p.scrollBy({top:d,behavior:calm||ya?'auto':'smooth'})};
 // lo que eliges con el dedo manda sobre lo que se entiende al escribir
 // AP guarda lo elegido con el dedo junto a lo que se había entendido entonces: si el texto dice luego otra cosa, manda el texto
 let AP={};const REC={},LI=$('.lit'),HS=['09:00','12:00','17:00','20:00'];
@@ -729,7 +786,7 @@ const enLista=()=>[...LI.querySelectorAll('input')],lista1=()=>enLista().map(e=>
 const apunte=()=>{const r=entiende(inp.value),hh=[r.h,r.alt];REC.g=r.g;REC.d=r.di?null:r.d;REC.h=r.h;r.g=usa('g',r.g)||!tab&&gf||'s';r.h=usa('h',r.h);let d=usa('d',REC.d);const no=AP.d&&d===null;if(d===null&&!no&&tab&&sel!==null)d=sel;if(no)r.h='';else if(r.h&&d===null)d=pasada(r.h)?1:0;r.d=d;r.hs=[...new Set([...HS,...hh,r.h].filter(Boolean))].sort().filter(h=>d!==0||h===r.h||!pasada(h));return r};
 // el panel mide siempre lo mismo: cada cosa tiene su fila y solo se repinta la que cambia
 const pon1=(e,h)=>{if(e._h===h||e.contains(foco()))return;e._h=h;const y=e.scrollLeft;e.innerHTML=h;e.scrollLeft=y;const p=e.classList.contains('fi2')&&e.querySelector('[aria-pressed=true]');if(p){const a=p.offsetLeft-16,z=p.offsetLeft+p.offsetWidth+44-e.clientWidth,q=y>a?a:y<z?z:y;if(q!==y)e.scrollTo({left:q,behavior:calm?'auto':'smooth'})}};
-const pinBus=()=>{const v=inp.value.trim(),r=apunte(),n=LI.children.length,P=s=>fold(s).split(/\s+/).filter(x=>x.length>2),w=[P(v),P(r.t)].filter(a=>a.length),l=w.length&&!n?L.filter(x=>{const h=fold([x.t,x.n,gr(x.g).n,x.u,textos(x.s)].join(' '));return w.some(a=>a.every(q=>h.includes(q)))}).slice(0,2):[],F=[['Hoy',0],['Mañana',1],['Finde',finde()],['Lunes',prox(1)]].filter((a,i,m)=>m.findIndex(b=>b[1]===a[1])===i);
+let pinBus=()=>{const v=inp.value.trim(),r=apunte(),n=LI.children.length,P=s=>fold(s).split(/\s+/).filter(x=>x.length>2),w=[P(v),P(r.t)].filter(a=>a.length),l=w.length&&!n?L.filter(x=>{const h=fold([x.t,x.n,gr(x.g).n,x.u,textos(x.s)].join(' '));return w.some(a=>a.every(q=>h.includes(q)))}).slice(0,2):[],F=[['Hoy',0],['Mañana',1],['Finde',finde()],['Lunes',prox(1)]].filter((a,i,m)=>m.findIndex(b=>b[1]===a[1])===i);
  if(r.d!==null&&!F.some(a=>a[1]===r.d)){const t=dl(r.d);F.push([t[0].toUpperCase()+t.slice(1),r.d])}F.sort((a,b)=>a[1]-b[1]);
  pon1($('.rg'),G.map(g=>`<button data-ag="${g.id}" aria-pressed="${r.g===g.id}">${ico(g.i,PAL[g.c][0])}${esc(g.n)}</button>`).join(''));
  pon1($('.rd'),F.map(([t,d])=>`<button data-ad="${d}" aria-pressed="${r.d===d}">${t}</button>`).join('')+'<label class="otra">Otro<input type="date" data-od aria-label="Otro día"></label>');
@@ -741,7 +798,8 @@ const pinBus=()=>{const v=inp.value.trim(),r=apunte(),n=LI.children.length,P=s=>
 const altura=()=>{if(!LI.children.length)return;const H=root.clientHeight,f=foco(),sitio=!f?H-100:dedos?(root.style.height?H:Math.min(H,H*.56)):tecla?H-318:H-100;LI.style.maxHeight=Math.max(80,sitio-(bus.offsetHeight-LI.offsetHeight)-6)+'px'};
 // lo que cambia de sitio en el panel se desliza hasta él
 const desBus=fn=>{const E=['.qd','.lit','.nu','.yas'].map($),y=E.map(e=>e.offsetTop);fn();altura();E.forEach((e,i)=>{const d=y[i]-e.offsetTop;if(d)an(e,[{transform:`translateY(${d}px)`},{transform:'none'}],420)})};
-const nuevoLi=tras=>{const va=enLista().find(e=>!e.value.trim());if(va&&va!==tras)return va.focus({preventScroll:true});if(root.classList.contains('oye')){calla(true);root.classList.remove('oye');OY.innerHTML=''}desBus(()=>{const l=document.createElement('label');l.className='il';l.innerHTML=`<i></i><input data-al aria-label="Elemento de la lista" placeholder="${LI.children.length?'Otro elemento':'Primer elemento'}" enterkeyhint="next" autocomplete="off">`;tras?tras.closest('.il').after(l):LI.append(l);l.lastChild.focus({preventScroll:true});pinBus()});const e=foco();if(e&&LI.contains(e)){const l=e.closest('.il');an(l,[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],380);LI.scrollTop=l.offsetTop-LI.offsetTop-LI.clientHeight+l.offsetHeight+8}};
+const hazLi=()=>{const l=document.createElement('label');l.className='il';l.innerHTML=`<i></i><input data-al aria-label="Elemento de la lista" placeholder="${LI.children.length?'Otro elemento':'Primer elemento'}" enterkeyhint="next" autocomplete="off">`;return l};
+const nuevoLi=tras=>{const va=enLista().find(e=>!e.value.trim());if(va&&va!==tras)return va.focus({preventScroll:true});if(root.classList.contains('oye')){calla(true);root.classList.remove('oye');OY.innerHTML=''}desBus(()=>{const l=hazLi();tras?tras.closest('.il').after(l):LI.append(l);l.lastChild.focus({preventScroll:true});pinBus()});const e=foco();if(e&&LI.contains(e)){const l=e.closest('.il');an(l,[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],380);LI.scrollTop=l.offsetTop-LI.offsetTop-LI.clientHeight+l.offsetHeight+8}};
 const quitaLi=e=>{const l=enLista(),k=l.indexOf(e),a=l[k-1]||inp;a.focus({preventScroll:true});desBus(()=>{e.closest('.il').remove();pinBus()})};
 const despliega=()=>{foco()?.blur();desBus(()=>bus.classList.remove('enl'))};
 bus.addEventListener('focusin',e=>{const l='al'in e.target.dataset;if(l!==bus.classList.contains('enl')&&(l||e.target===inp))desBus(()=>bus.classList.toggle('enl',l));else altura()});
@@ -752,20 +810,25 @@ const detalla=()=>{borr=hecho();abre(borr.id);modo(false);trk.inert=$('.bar').in
 const anadeB=()=>{const x=borr;if(!x.t.trim()){const t=det.querySelector('.ti');enfoca(t);an(t,[0,-6,6,-4,4,0].map(q=>({transform:`translateX(${q}px)`})),340,'ease');return}foco()?.blur();guarda();const c=JSON.parse(copia);c[2]=null;copia=JSON.stringify(c);borr=null;L.push(x);muestra(x);cierra().then(()=>dice(x));if(!tab)empuja(donde(x),5)};
 const muestra=x=>{const k=donde(x);if(tab&&x.d===null)irA(0);if(tab){if(sel!==null&&sel!==x.d)sel=null}else{if(gf&&gf!==x.g)gf='';shut.delete(k);if(x.x)ver.add(k)}};
 const dice=x=>{const k=donde(x);aviso('Apuntado en '+(k==='hoy'?'Hoy':gr(x.g).n+(x.d===null?'':', '+dl(x.d).toLowerCase()))+(x.h?', '+x.h:''))};
-const apunta=()=>{if(!inp.value.trim())return lista1().length?inp.focus():modo(false);const x=hecho(),k=donde(x);calla();modo(false);guarda();muestra(x);flip(()=>{L.push(x);render()},'h'+k);const li=fila(x.id);aLaVista(li);if(li)an(li,[{backgroundColor:col(x)+'55'},{backgroundColor:col(x)+'00'}],1500,'ease');dice(x);if(!tab){empuja(k,5);selloDe(k)}};
+let apunta=()=>{if(!inp.value.trim())return lista1().length?inp.focus():modo(false);const x=hecho(),k=donde(x);calla();modo(false);guarda();muestra(x);flip(()=>{L.push(x);render()},'h'+k);const li=fila(x.id);aLaVista(li);if(li)an(li,[{backgroundColor:col(x)+'55'},{backgroundColor:col(x)+'00'}],1500,'ease');dice(x);if(!tab){empuja(k,5);selloDe(k)}};
 const cambiaMes=(n,a0)=>{const a=$('.hoja').getBoundingClientRect().top;if(dos)ini=a0===undefined?ini+n*14:a0;else mes=a0===undefined?mes+n:a0;sel=null;slp=null;render();PG[1].querySelectorAll('.gr,.arr .tt span').forEach(e=>an(e,[{transform:`translateX(${n*60}px)`,opacity:0},{transform:'none',opacity:1}],480));const h=$('.hoja'),b=h.getBoundingClientRect().top;if(Math.abs(a-b)>1)an(h,[{transform:`translateY(${a-b}px)`},{transform:'none'}],520)};
-const modo=(o,mudo)=>{if(o===root.classList.contains('ad'))return;root.classList.toggle('ad',o);bus.inert=!o;trk.inert=$('.bar').inert=o;inp.value='';AP={};LI.innerHTML='';bus.classList.remove('enl');calla(!o);root.classList.remove('oye');OY.innerHTML='';if(o){$('.to').classList.remove('v');pinBus();if(!mudo)inp.focus({preventScroll:true})}else inp.blur();edita()};
+let modo=(o,mudo)=>{if(o===root.classList.contains('ad'))return;root.classList.toggle('ad',o);bus.inert=!o;trk.inert=$('.bar').inert=o;inp.value='';AP={};LI.innerHTML='';bus.classList.remove('enl');calla(!o);root.classList.remove('oye');OY.innerHTML='';if(o){$('.to').classList.remove('v');pinBus();if(!mudo)inp.focus({preventScroll:true})}else inp.blur();edita()};
+
+const dejaModo=()=>{const v=inp.value,l=lista1(),ap=AP;modo(false);if(v.trim()||l.length)rescata(()=>{modo(true,true);inp.value=v;AP=ap;l.forEach(t=>{const e=hazLi();LI.append(e);e.lastChild.value=t});bus.classList.toggle('enl',l.length>0);pinBus();(enLista().at(-1)||inp).focus({preventScroll:true})})};
 
 // ---------- panel para editar: grupos y filtros ----------
 let ng=null;
 const sugiere=n=>{const w=fold(n).split(/[^a-z0-9]+/).filter(a=>a.length>2);for(const a of w){const i=IC.findIndex(x=>(fold(x[0])+' '+fold(x[1])).split(' ').some(b=>b===a||a.length>3&&(b.startsWith(a)||b.length>3&&a.startsWith(b))));if(i>=0)return i}return -1};
 const pinta=que=>{const c=PAL[ng.c][0];pan.style.setProperty('--sc',c);pan.querySelectorAll('[data-pc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pc==ng.c));pan.querySelectorAll('[data-pi]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pi==ng.i));if(que==='i'){$('.nom .ic').outerHTML=ico(ng.i)}if(que)sello($('.nom .ic'));$('[data-ok]').disabled=!ng.n.trim()};
-const panel=(t,ok,bo)=>{pan.innerHTML=`<div class="pt"><button data-no>Cancelar</button><span>${t}</span><button data-ok>${ok}</button></div><div class="nom">${ico(ng.i)}<input id="ngn" aria-label="Nombre" placeholder="Nombre" value="${esc(ng.n)}" maxlength="28" autocomplete="off" enterkeyhint="done"></div>${ng.fil===undefined?`<div class="cs">${PAL.map(([c,n],k)=>`<button data-pc="${k}" aria-label="${n}" style="--g:${c}"><i></i></button>`).join('')}</div>`:''}<div class="gi">${IC.map((x,k)=>`<button data-pi="${k}" aria-label="${x[0]}" title="${x[0]}" style="--n:${k}">${ico(k)}</button>`).join('')}</div>${bo?`<button class="bg del" data-bg>${bo}</button>`:''}`;
+const clave=g=>JSON.stringify([g.n.trim(),g.c,g.i]);
+const panel=(t,ok,bo)=>{pan.innerHTML=`<div class="pt"><span>${t}</span>${bo?`<button class="del" data-bg aria-label="${bo}" title="${bo}">${ico('papel','#b2321f40')}</button>`:''}</div><div class="nom">${ico(ng.i)}<input id="ngn" aria-label="Nombre" placeholder="Nombre" value="${esc(ng.n)}" maxlength="28" autocomplete="off" enterkeyhint="done"></div>${ng.fil===undefined?`<div class="cs">${PAL.map(([c,n],k)=>`<button data-pc="${k}" aria-label="${n}" style="--g:${c}"><i></i></button>`).join('')}</div>`:''}<div class="gi">${IC.map((x,k)=>`<button data-pi="${k}" aria-label="${x[0]}" title="${x[0]}" style="--n:${k}">${ico(k)}</button>`).join('')}</div><div class="pie"><button data-no>Cancelar</button><button data-ok>${ok}</button></div>`;ng.tx=[t,ok,bo];ng.ini??=clave(ng);
  pinta();root.classList.add('cr');trk.inert=$('.bar').inert=det.inert=true;ira();setTimeout(()=>{sello($('.nom .ic'));if(!ng?.n&&!dedos)$('#ngn')?.focus({preventScroll:true})},calm?0:380)};
 const grupo=(id,i)=>{const g=G.find(g=>g.id===id),usados=G.map(g=>g.c),libre=PAL.findIndex((_,c)=>!usados.includes(c));ng=g?{...g,mano:true}:{id:null,n:'',i:i??nIc('Estrella'),c:libre<0?G.length%PAL.length:libre,mano:i!==undefined};panel(g?'Editar grupo':'Grupo nuevo',g?'Guardar':'Crear',g?'Borrar grupo':'')};
 const filtroEd=f=>{const x=it(open);foco()?.blur();ng={id:'f',fil:f,n:f,i:icF(x,f),c:gr(x.g).c,mano:true};panel('Editar filtro','Guardar','Borrar filtro')};
 const ira=()=>{const b=pan.querySelector(`[data-pi="${ng.i}"]`),c=$('.gi');c.scrollTo({top:b.offsetTop-c.offsetTop-60,behavior:calm?'auto':'smooth'})};
-const noGrupo=()=>{foco()?.blur();root.classList.remove('cr','arrs');pan.style.transform='';trk.inert=$('.bar').inert=!!open;det.inert=false;ng=null};
+const noGrupo=()=>{foco()?.blur();root.classList.remove('cr','arrs');pan.style.transform='';trk.inert=$('.bar').inert=!!open||enB();det.inert=false;ng=null};
+// cerrar sin guardar: si había algo cambiado, se puede recuperar
+const dejaGrupo=()=>{const q=ng;if(!q)return;const ha=clave(q)!==q.ini&&(q.n.trim()||q.id);noGrupo();if(ha)rescata(()=>{ng=q;panel(...q.tx)})};
 const okGrupo=()=>{const n=ng.n.trim();if(!n)return;const g=ng,v=G.find(q=>q.id===g.id);noGrupo();
  if(g.fil!==undefined){const x=it(open),f=g.fil,N=x.f.some(q=>q!==f&&q===n)?f:n,c=q=>q===f?N:q;x.fi={...x.fi};delete x.fi[f];x.fi[N]=g.i;x.f=x.f.map(c);x.on=x.on.map(c);x.s.forEach(s=>s.g=c(s.g));flip(()=>cuerpo(),0,det);return}
  let id=g.id;if(!v){id='g'+nid++;G.splice(G.length-1,0,{id,n,i:g.i,c:g.c})}if(open)return aGrupo(id);if(tab)irA(0);if(!v)gf='';flip(()=>{if(v)Object.assign(v,{n,i:g.i,c:g.c});render()},'h'+id);aLaVista(PG[0].querySelector(`[data-key="${id}"]`));setTimeout(()=>selloDe(id),calm?0:300);empuja(id,4)};
@@ -780,28 +843,37 @@ const nada=e=>{if(e.cancelable)e.preventDefault()};
 if(dedos)for(const t of['gesturestart','gesturechange','dblclick'])document.addEventListener(t,nada,{passive:false});
 root.ondragstart=nada;
 let toque=null;
-root.addEventListener('touchstart',e=>{const t=e.touches[0];dedo=true;toque={y:t.clientY,o:e.target};if(e.touches.length>1||t.clientX<16)nada(e)},{passive:false});
+root.addEventListener('touchstart',e=>{const t=e.touches[0];dedo=true;toque={x:t.clientX,y:t.clientY,o:e.target};if(e.touches.length>1||t.clientX<16)nada(e)},{passive:false});
 // al arrastrar la página se guarda el teclado, como en las apps del iPhone
 // en cuanto el gesto es de lado, Safari ya no puede quedárselo para desplazar la página
-root.addEventListener('touchmove',e=>{if(e.touches.length>1||g&&g.on)return nada(e);const f=foco();if(f&&toque&&toque.o!==f&&Math.abs(e.touches[0].clientY-toque.y)>26&&toque.o.closest('.bd,.gi'))f.blur()},{passive:false});
-for(const t of['touchend','touchcancel'])root.addEventListener(t,()=>{dedo=false;toque=null});
+root.addEventListener('touchmove',e=>{if(e.touches.length>1||g&&g.on||AR)return nada(e);tira(e);const f=foco();if(f&&toque&&toque.o!==f&&Math.abs(e.touches[0].clientY-toque.y)>26&&toque.o.closest('.bd,.gi'))f.blur()},{passive:false});
+// en una lista que se desplaza dentro de un panel: arriba del todo, tirar hacia abajo ya mueve el panel; si estaba más abajo, primero sube y al llegar arriba sigue con el panel
+let hj=null;
+const tira=e=>{const t=e.touches[0],o=toque&&toque.o.closest('.gi');if(!o||!ng)return;const y=t.clientY;if(g&&!g.on&&o.scrollTop<=0&&y>toque.y&&y-toque.y>Math.abs(t.clientX-toque.x))return nada(e);
+ if(g&&g.on||o.scrollTop>0){if(hj){hj=null;root.classList.remove('arrs');pan.style.transform=''}return}
+ if(!hj){hj={y,d:0};return}hj.d=Math.max(0,y-hj.y);if(hj.d>4){root.classList.add('arrs');pan.style.transform=`translateY(${hj.d}px)`}};
+for(const t of['touchend','touchcancel'])root.addEventListener(t,()=>{dedo=false;toque=null;if(hj){const d=hj.d;hj=null;root.classList.remove('arrs');pan.offsetHeight;if(d>80&&t==='touchend')dejaGrupo();else pan.style.transform=''}});
 // si el navegador dice cuánto deja libre el teclado, la app se ajusta a ese hueco
 if(dedos&&window.visualViewport){const V=visualViewport;let antes=false;const a=()=>{const c=V.height<innerHeight-90&&V.scale<1.05;if(c)KB=innerHeight-V.height;root.style.height=c?V.height+'px':'';root.classList.toggle('tc',c);root.style.transform=c&&V.offsetTop?`translateY(${V.offsetTop}px)`:'';if(c!==antes){antes=c;const f=foco();if(c&&open&&f&&det.contains(f)){const o=bd(),y=o.scrollTop;o.classList.remove('tec');o.scrollTop=y;veo(f)}}altura();wake()};V.addEventListener('resize',a);V.addEventListener('scroll',a)}
 let g=null,mv=false,encampo=false;
-root.onmousedown=e=>{const t=e.target;if(!campo(t)&&!t.closest('label')&&t.closest('.acc,.bo,.kb,.dh .li,.pop')||t.closest('.enq button'))e.preventDefault();encampo=!!campo(t);if(encampo&&open&&t!==foco()&&det.contains(t)&&!t.closest('.fl'))veo(t,t.classList.contains('no')?e.clientY:undefined)};
+root.onmousedown=e=>{const t=e.target;if(!campo(t)&&!t.closest('label')&&t.closest('.acc,.bo,.kb,.dh .li,.pop,.pie')||t.closest('.enq button'))e.preventDefault();encampo=!!campo(t);if(encampo&&open&&t!==foco()&&det.contains(t)&&!t.closest('.fl'))veo(t,t.classList.contains('no')?e.clientY:undefined)};
 // un segundo dedo no interrumpe el gesto del primero; y si se perdió el final de un gesto, se remata antes de empezar otro
-root.onpointerdown=e=>{if(g&&g.on){if(!e.isPrimary)return;suelta(true)}mv=false;if(e.button)return;const t=e.target,m=t.closest('.bus,.pop,.fg,.kb')||t.closest('button,input')&&t.closest('.pt')?null:t.closest('.vis')?(t.closest('ul')?'v':null):t.closest('.pt')?'g':t.closest('[data-sw]')?'c':t.closest('.trk')?'t':t.closest('.det')&&(e.pointerType==='touch'||!campo(t))?'r':null;g=m?{m,id:e.pointerId,x0:e.clientX,t0:e.timeStamp,x:e.clientX,y:e.clientY,p0:pp,l:e.clientX,t:e.timeStamp,d:0,v:0}:null};
-root.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,ax=Math.abs(dx),ay=Math.abs(dy),V=g.m==='g'||g.m==='v';
+const rueda=t=>{const o=t.closest('.lit,.dic,.gi');return o&&o.scrollHeight>o.clientHeight+1?o:null};
+root.onpointerdown=e=>{if(AR)return;if(g&&g.on){if(!e.isPrimary)return;suelta(true)}mv=false;if(e.button)return;const t=e.target,m=t.closest('.pop,.fg,.kb')?null:t.closest('.vis')?'v':t.closest('.pan')||ng&&t.closest('.velo')?'g':t.closest('.bus,.velo')?(rueda(t)?null:'b'):t.closest('.bsq')?'q':t.closest('[data-sw]')?'c':t.closest('.trk')?'t':t.closest('.det')&&(e.pointerType==='touch'||!campo(t))?'r':null;g=m?{m,id:e.pointerId,x0:e.clientX,t0:e.timeStamp,x:e.clientX,y:e.clientY,p0:pp,l:e.clientX,t:e.timeStamp,d:0,v:0,sc:m==='g'?rueda(t):null}:null};
+root.addEventListener('pointerdown',e=>{if(e.isPrimary&&!e.button)prepara(e);else noLp()});
+root.onpointermove=e=>{if(AR)return llevaA(e.clientX,e.clientY);if(lpe&&Math.hypot(e.clientX-lpe.x,e.clientY-lpe.y)>8)noLp();if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,ax=Math.abs(dx),ay=Math.abs(dy),V='gvb'.includes(g.m);
  // de lado o hacia abajo: gana la dirección que más avanza; si está muy igualado se espera un poco antes de decidir
  if(!g.on){const m=Math.max(ax,ay);if(m<(V?12:8))return;
-  if(V?ay<ax*1.500||dy<0:g.m==='r'?ax<ay*1.300||dx<0:ay>ax*1.150){g=null;return}
-  if(!V&&g.m!=='r'&&ax<ay*1.150){if(m<18)return;if(ax<ay){g=null;return}}
+  if(V?ay<ax*1.200||g.m!=='b'&&dy<0||g.sc&&g.sc.scrollTop>0:g.m==='r'||g.m==='q'?ax<ay*1.300||dx<0:ay>ax*1.150){g=null;return}
+  if(!V&&g.m!=='r'&&g.m!=='q'&&ax<ay*1.150){if(m<18)return;if(ax<ay){g=null;return}}
   // en el mes de hoy no hay nada más a la izquierda que Todo
   if(g.m==='c'&&dx>0&&(dos?ini:mes)<=0)g.m='t';
-  g.on=mv=true;cancelAnimationFrame(pr);if(g.m==='t'){g.p0=pp;g.x=g.l=e.clientX;g.t=e.timeStamp}if(g.m==='r')foco()?.blur();try{root.setPointerCapture(e.pointerId)}catch{}
+  g.on=mv=true;cancelAnimationFrame(pr);if(g.m==='t'){g.p0=pp;g.x=g.l=e.clientX;g.t=e.timeStamp}if(g.m!=='t'&&g.m!=='c')foco()?.blur();try{root.setPointerCapture(e.pointerId)}catch{}
   if(g.m==='t')return}
  const ve=V?dy:dx,dt=Math.max(1,e.timeStamp-g.t);g.v=((V?e.clientY:e.clientX)-g.l)/dt*.6+g.v*.4;
  if(g.m==='g'){g.d=Math.max(0,dy);root.classList.add('arrs');pan.style.transform=`translateY(${g.d}px)`}
+ else if(g.m==='b'){g.d=dy;root.classList.add('arrs');bus.style.transform=`translateY(${dy<0?dy:dy*.12}px)`}
+ else if(g.m==='q'){g.d=Math.max(0,dx);BQ.style.transition='none';BQ.style.transform=`translateX(${g.d}px)`}
  else if(g.m==='v'){g.d=Math.max(0,dy);const im=VI.querySelectorAll('img')[cual()];im.style.transform=`translateY(${g.d}px)`;VI.style.setProperty('--o',Math.max(.3,1-g.d/400))}
  else if(g.m==='r'){g.d=Math.max(0,dx);det.style.transform=`translateX(${g.d}px)`;det.style.boxShadow='-10px 0 40px #1b3b4133'}
  else if(g.m==='c'){g.d=dx;$('.p1 .gr').style.transform=`translateX(${dx*.45}px)`}
@@ -811,28 +883,31 @@ root.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,d
 const suelta=(corte,h)=>{const q=g;g=null;if(!q||!q.on)return;setTimeout(()=>mv=false,60);if(corte||h-q.t>120)q.v=0;
  if(q.m==='t'){const d=q.l-q.x0,me=corte||Math.abs(d)<28?0:d/Math.max(1,h-q.t0),v=Math.abs(q.v)>.25?q.v:Math.abs(me)>.25?me:Math.abs(d)>root.clientWidth*.13?d:0;irA(v?(v<0?1:0):tab)}
  if(q.m==='r'){det.style.transform='';if(!corte&&(q.d>90||q.v>.35&&q.d>24))cierra(q.d);else{an(det,[{transform:`translateX(${q.d}px)`},{transform:'none'}],420);det.style.boxShadow=''}}
- if(q.m==='g'){root.classList.remove('arrs');pan.offsetHeight;if(!corte&&q.d>110)noGrupo();else pan.style.transform=''}
+ if(q.m==='g'){root.classList.remove('arrs');pan.offsetHeight;if(!corte&&(q.d>90||q.v>.45&&q.d>24))dejaGrupo();else pan.style.transform=''}
+ if(q.m==='b'){root.classList.remove('arrs');bus.offsetHeight;bus.style.transform='';if(!corte&&(Math.abs(q.d)>70||Math.abs(q.v)>.45&&Math.abs(q.d)>24))dejaModo()}
+ if(q.m==='q'){BQ.style.transition=BQ.style.transform='';if(!corte&&(q.d>90||q.v>.35&&q.d>24))cierraB(q.d);else an(BQ,[{transform:`translateX(${q.d}px)`},{transform:'none'}],420)}
  if(q.m==='v'){VI.style.removeProperty('--o');if(!corte&&q.d>90)noVe(q.d);else{const im=VI.querySelectorAll('img')[cual()];an(im,[{transform:im.style.transform},{transform:'none'}],380);im.style.transform=''}}
  if(q.m==='c'){if(!corte&&(Math.abs(q.d)>44||Math.abs(q.v)>.3&&Math.abs(q.d)>20))cambiaMes(q.d<0?1:-1);else{const e=$('.p1 .gr');an(e,[{transform:e.style.transform},{transform:'none'}],420);e.style.transform=''}}};
-root.onpointerup=e=>{if(g&&e.pointerId===g.id)suelta(false,e.timeStamp)};
-root.onpointercancel=e=>{if(g&&e.pointerId===g.id)suelta(true)};
+root.onpointerup=e=>{noLp();if(AR)return sueltaAR();if(g&&e.pointerId===g.id)suelta(false,e.timeStamp)};
+root.oncontextmenu=e=>{if(AR||lpe||dedos&&!campo(e.target))e.preventDefault()};
+root.onpointercancel=e=>{noLp();if(AR)return sueltaAR(true);if(g&&e.pointerId===g.id)suelta(true)};
 {let y=0;PG[0].addEventListener('scroll',()=>{const d=PG[0].scrollTop-y;y=PG[0].scrollTop;todos(Math.max(-24,Math.min(24,d))*.075)},{passive:true})}
-root.onclick=e=>{const ec=encampo;encampo=false;if(e.target.matches('.otra input')){try{e.target.showPicker()}catch{}return}if(mv){mv=false;e.preventDefault();return}if(e.target.classList.contains('velo'))return ng?noGrupo():modo(false);const b=e.target.closest('button');if(!e.target.closest('.pop')&&!(b&&('pg'in b.dataset||'pm'in b.dataset||b.dataset.b==='sf')))popOff();
+root.onclick=e=>{const ec=encampo;encampo=false;if(e.target.matches('.otra input')){try{e.target.showPicker()}catch{}return}if(mv){mv=false;e.preventDefault();return}if(e.target.classList.contains('velo'))return ng?dejaGrupo():dejaModo();const b=e.target.closest('button');if(!e.target.closest('.pop')&&!(b&&('pg'in b.dataset||'pm'in b.dataset||b.dataset.b==='sf')))popOff();
  // con el calendario de la fecha abierto, tocar en cualquier otro sitio lo cierra
  if(open&&opt==='d'&&det.contains(e.target)&&!e.target.closest('.fe .ch button,.cal,.ho,.wh,[data-x],[data-li]'))cierraFe();
  // tocar en un hueco termina lo que se estaba escribiendo
  if(!b){if(!ec&&!e.target.closest('a,input,textarea,label'))foco()?.blur();return}
  const D=b.dataset,h=k=>k in D,x=it(open);
- if(b.classList.contains('mas'))modo(true);else if(h('ca'))modo(false);else if(h('tab')){irA(+D.tab)}else if(h('ck'))marca(+D.ck);else if(h('go'))abre(+D.go);else if(h('x'))cierra();else if(h('des'))deshace();
+ if(b.classList.contains('mas'))modo(true);else if(h('ca'))dejaModo();else if(h('tab')){irA(+D.tab)}else if(h('ck'))marca(+D.ck);else if(h('lu'))abreB();else if(h('bx'))cierraB();else if(h('bi'))abreDe(+D.bi,+D.be);else if(h('bn')){const v=bq.value.trim();cierraB();modo(true);inp.value=v;pinBus()}else if(h('tr'))flip(()=>{plg.has(D.tr)?plg.delete(D.tr):plg.add(D.tr);render()},'t'+D.tr);else if(h('go'))abre(+D.go);else if(h('x'))cierra();else if(h('des'))deshace();
  else if(h('gf')){const k=D.gf===gf?'':D.gf;if(k)shut.delete(k);flip(()=>{gf=k;render()},'h'+(k||'hoy'));PG[0].scrollTop=0;const i=PG[0].querySelector(`[data-gf="${D.gf}"] .ic`);sello(i);todos(3)}
  else if(h('exp')||(h('ag')||h('ad')||h('ah'))&&bus.classList.contains('enl'))despliega();
  else if(h('ag')){apunte();elige('g',D.ag);pinBus();sello($(`[data-ag="${D.ag}"] .ic`))}else if(h('ad')){const d=+D.ad;elige('d',apunte().d===d?null:d);pinBus()}else if(h('ah')){elige('h',apunte().h===D.ah?'':D.ah);if(AP.d?.[0]===null)delete AP.d;pinBus()}
  else if(h('nl'))nuevoLi();else if(h('dt'))detalla();else if(h('okb'))anadeB()
  else if(h('mi'))oye('',!!inp.value.trim());else if(h('sg'))oye('',true);else if(h('es'))aEscribir(sorda?AYU:dedos?'Toca el micrófono del teclado y habla.':'')
  else if(h('bu')){const y=it(+D.bu);modo(false);muestra(y);render();aLaVista(fila(y.id),true);abre(y.id)}else if(h('nu'))apunta();
- else if(h('ng'))grupo();else if(h('ed'))grupo(D.ed);else if(h('no'))noGrupo();else if(h('ok'))okGrupo();else if(h('bg'))fueraGrupo();
+ else if(h('ng'))grupo();else if(h('ed'))grupo(D.ed);else if(h('no'))dejaGrupo();else if(h('ok'))okGrupo();else if(h('bg'))fueraGrupo();
  else if(h('pc')){ng.c=+D.pc;foco()?.blur();pinta('c')}else if(h('pi')){ng.i=+D.pi;ng.mano=true;foco()?.blur();pinta('i')}
- else if(h('mes'))cambiaMes(+D.mes);else if(h('ay'))cambiaMes((dos?ini:mes)>0?-1:1,0);else if(h('dos'))amplia();else if(h('d')){const v=+D.d;flip(()=>{sel=sel===v?null:v;render()},'hoja')}else if(h('todo'))flip(()=>{sel=null;render()},'hoja');
+ else if(h('mes'))cambiaMes(+D.mes);else if(h('ay'))cambiaMes((dos?ini:mes)>0?-1:1,0);else if(h('vi')){if(!!+D.vi!==dos)amplia()}else if(h('d')){const v=+D.d;flip(()=>{sel=sel===v?null:v;render()},'hoja')}else if(h('todo'))flip(()=>{sel=null;render()},'hoja');
  else if(h('sh')){const k=D.sh;if(gf===k){gf='';return flip(render,'h'+k)}const a=shut.has(k);flip(()=>{a?shut.delete(k):shut.add(k);render()},'h'+k);if(a)empuja(k,5.500);selloDe(k)}
  else if(h('ver'))flip(()=>{ver.has(D.ver)?ver.delete(D.ver):ver.add(D.ver);render()},'d'+D.ver);
  else if(!x)return;
@@ -855,12 +930,12 @@ root.onclick=e=>{const ec=encampo;encampo=false;if(e.target.matches('.otra input
  else if(h('b')){const q=D.b;if(q==='li')nuevo(x);else if(q==='fo')$('#fot').click();else if(q==='en')flip(()=>{opt=opt==='u'?'':'u';cuerpo(opt?'.eni':0)},'wh',det);else if(act){if(q==='no')conNota(act);if(q==='de')nuevo(busca(x,act).s);if(q==='sf')popSale(b);if(q==='bo')borraEl(act)}}};
 det.addEventListener('focusin',e=>{const i=+(e.target.dataset.s||e.target.dataset.en||0);if(i&&i!==act)enEl(i);edita()});
 root.addEventListener('focusout',repasa);root.addEventListener('focusin',edita);
-root.oninput=e=>{const t=e.target,D=t.dataset;if(t===inp){if(vz)calla(true);return pinBus()}if('al'in D)return;if('oh'in D||'od'in D){apunte();if(t.value){if('oh'in D){elige('h',t.value);if(AP.d?.[0]===null)delete AP.d}else{const[y,m,q]=t.value.split('-');elige('d',dif(new Date(y,m-1,q,12)))}}return pinBus()}if(t.id==='ngn'){ng.n=t.value;const i=ng.mano?-1:sugiere(ng.n);if(i>=0&&i!==ng.i){ng.i=i;pinta('i');ira()}else pinta();return}const x=it(open);if(!x)return;if(D.k)x[D.k]=t.value;if(D.k==='h')det.querySelector('.wh span').textContent=cuando(x);if(D.s)busca(x,D.s).s.t=t.value;if(D.en){const{s}=busca(x,D.en),a=!!s.n.trim();s.n=t.value;if(a!==!!s.n.trim())enEl(act)}if(t.tagName==='TEXTAREA'){mideT(t);wake()}};
+root.oninput=e=>{const t=e.target,D=t.dataset;if(t===inp){if(vz)calla(true);return pinBus()}if(t===bq)return pintaB();if('al'in D)return;if('oh'in D||'od'in D){apunte();if(t.value){if('oh'in D){elige('h',t.value);if(AP.d?.[0]===null)delete AP.d}else{const[y,m,q]=t.value.split('-');elige('d',dif(new Date(y,m-1,q,12)))}}return pinBus()}if(t.id==='ngn'){ng.n=t.value;const i=ng.mano?-1:sugiere(ng.n);if(i>=0&&i!==ng.i){ng.i=i;pinta('i');ira()}else pinta();return}const x=it(open);if(!x)return;if(D.k)x[D.k]=t.value;if(D.k==='h')det.querySelector('.wh span').textContent=cuando(x);if(D.s)busca(x,D.s).s.t=t.value;if(D.en){const{s}=busca(x,D.en),a=!!s.n.trim();s.n=t.value;if(a!==!!s.n.trim())enEl(act)}if(t.tagName==='TEXTAREA'){mideT(t);wake()}};
 const finNfi=()=>{const x=it(open),i=det.querySelector('#nfi');if(!x||!i)return;const n=i.value.trim();nfi=false;if(n&&!x.f.includes(n)){x.f.push(n);x.on.push(n)}flip(()=>cuerpo(),0,det)};
 det.addEventListener('focusout',e=>{if(e.target.id==='nfi'&&nfi)setTimeout(()=>nfi&&finNfi(),80);if(e.target.classList.contains('eni')){const x=it(open);setTimeout(()=>{if(open&&opt==='u'){if(x.u&&!url(x.u)){x.u='';aviso('Eso no parece una dirección web',false)}opt='';flip(()=>cuerpo(),'wh',det)}},120)}});
-const intro=t=>{const D=t.dataset,x=it(open);if(t.id==='ngn')return okGrupo();if(t.id==='nfi')return finNfi();if(t===inp)return apunta();if('al'in D)return t.value.trim()?nuevoLi(t):quitaLi(t);if('oh'in D||'od'in D)return t.blur();if(D.k==='n')return false;if(!D.s)return t.blur();const r=busca(x,D.s);if(!t.value.trim())return t.blur();nuevo({s:r.l,id:r.sup.at(-1)?.id??open},r.s.g,r.s)};
-const atras=t=>{const D=t.dataset,x=it(open);if(t.value||'oh'in D||'od'in D)return false;if('al'in D)return quitaLi(t);if(D.en){const i=+D.en;conNota(i);return}if(!D.s)return false;const r=busca(x,D.s);if(r.s.s.length||r.s.n)return false;const k=r.l.indexOf(r.s),pv=r.l[k-1]||r.sup.at(-1);if(pv)enfoca(det.querySelector(`[data-s="${pv.id}"]`));else t.blur();quitaEl([+D.s])};
-document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Escape'){if(!VI.hidden)noVe();else if(ng)noGrupo();else if($('.pop'))popOff();else if(root.classList.contains('ad'))modo(false);else if(open&&foco())foco().blur();else if(open)cierra();return}
+const intro=t=>{const D=t.dataset,x=it(open);if(t.id==='ngn')return okGrupo();if(t.id==='nfi')return finNfi();if(t===inp)return apunta();if(t===bq)return t.blur();if('al'in D)return t.value.trim()?nuevoLi(t):quitaLi(t);if('oh'in D||'od'in D)return t.blur();if(D.k==='n')return false;if(!D.s)return t.blur();const r=busca(x,D.s);if(!t.value.trim())return t.blur();nuevo({s:r.l,id:r.sup.at(-1)?.id??open},r.s.g,r.s)};
+const atras=t=>{const D=t.dataset,x=it(open);if(t===bq||t.value||'oh'in D||'od'in D)return false;if('al'in D)return quitaLi(t);if(D.en){const i=+D.en;conNota(i);return}if(!D.s)return false;const r=busca(x,D.s);if(r.s.s.length||r.s.n)return false;const k=r.l.indexOf(r.s),pv=r.l[k-1]||r.sup.at(-1);if(pv)enfoca(det.querySelector(`[data-s="${pv.id}"]`));else t.blur();quitaEl([+D.s])};
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Escape'){if(AR)return sueltaAR(true);if(!VI.hidden)noVe();else if(ng)dejaGrupo();else if($('.pop'))popOff();else if(root.classList.contains('ad'))dejaModo();else if(open&&foco())foco().blur();else if(open)cierra();else if(enB())cierraB();return}
  if(!VI.hidden&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();const u=VI.querySelector('ul');u.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*u.clientWidth,behavior:'smooth'})}
  if(!campo(t)||!root.contains(t)||e.isComposing)return;if(e.key==='Enter'&&intro(t)!==false||e.key==='Backspace'&&atras(t)!==false)e.preventDefault()});
 $('.bus form').onsubmit=e=>{e.preventDefault()};
@@ -868,6 +943,55 @@ $('.bus form').onsubmit=e=>{e.preventDefault()};
 // ---------- teclado dibujado, para ver en el ordenador lo que taparía ----------
 {const T=['qwertyuiop','asdfghjklñ','zxcvbnm'],kb=$('.kb');kb.innerHTML=T.map((f,i)=>`<div>${i===2?'<button class="g" tabindex="-1">⇧</button>':''}${[...f].map(c=>`<button tabindex="-1" data-te="${c}">${c}</button>`).join('')}${i===2?'<button class="g" tabindex="-1" data-te="<">⌫</button>':''}</div>`).join('')+'<div><button class="g" tabindex="-1">123</button><button class="e" tabindex="-1" data-te=" ">espacio</button><button class="g t" tabindex="-1" data-te="!">intro</button></div>';
 kb.onclick=e=>{e.stopPropagation();const c=e.target.dataset?.te,f=foco();if(!c||!f)return;if(c==='!'){if(intro(f)===false)document.execCommand('insertText',false,'\n')}else if(c==='<'){if(atras(f)===false)document.execCommand('delete')}else document.execCommand('insertText',false,f.value||c===' '?c:c.toUpperCase())}}
+// ---------- buscar: todo lo apuntado, también lo que está dentro de notas y listas ----------
+const BQ=$('.bsq'),bq=$('#bq'),BR=$('.bqr'),enB=()=>root.classList.contains('bu');
+const marcado=(t,w)=>{const f=fold(t);if(f.length!==t.length)return esc(t);const m=[];w.forEach(q=>{for(let i=f.indexOf(q);i>=0;i=f.indexOf(q,i+q.length))m.push([i,i+q.length])});m.sort((a,b)=>a[0]-b[0]);let o='',p=0;m.forEach(([a,b])=>{if(b<=p)return;a=Math.max(a,p);o+=esc(t.slice(p,a))+'<mark>'+esc(t.slice(a,b))+'</mark>';p=b});return o+esc(t.slice(p))};
+const recorte=(t,w)=>{t=t.replace(/\s+/g,' ').trim();const f=fold(t),i=Math.min(...w.map(q=>f.indexOf(q)).filter(i=>i>=0));if(!(i>26))return t;const k=t.indexOf(' ',i-22);return '…'+t.slice(k>0&&k<i?k:i)};
+// una errata o dos también valen cuando no sale nada: se cuentan las letras que cambian
+const cerca=(a,b)=>{const n=b.length>4?2:1;if(a[0]!==b[0]||Math.abs(a.length-b.length)>n)return false;let f=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const g=[i];for(let j=1;j<=b.length;j++)g[j]=Math.min(f[j]+1,g[j-1]+1,f[j-1]+(a[i-1]===b[j-1]?0:1));f=g}return f[b.length]<=n};
+const encuentra=v=>{const w=[...new Set(fold(v).split(/\s+/).filter(Boolean))];
+ const mira=(w,igual)=>L.map(x=>{const g=gr(x.g).n,tx=[];hondo(x.s,s=>{tx.push([s.t,s,0]);if(s.n)tx.push([s.n,s,1])});const todo=[x.t,x.n,g,host(x.u),x.f.join(' '),...tx.map(a=>a[0])].map(fold).join(' \n ');if(!w.every(q=>igual(todo,q)))return null;
+  const t=w.every(q=>igual(fold(x.t),q)),en=s=>w.some(q=>igual(fold(s),q)&&!igual(fold(x.t),q)),e=!t&&tx.find(a=>en(a[0]));
+  return{x,p:(x.x?10:0)+(t?fold(x.t).startsWith(w[0])?0:1:e?3:2),e:e&&e[1],de:t?'':e?(e[2]?'Nota de '+e[1].t+': ':'En la lista: ')+recorte(e[0],w)+(e[1].g?`, con ${e[1].g}`:''):en(x.n)?recorte(x.n,w):en(x.f.join(' '))?'Filtros: '+x.f.join(', '):''}}).filter(Boolean).sort((a,b)=>a.p-b.p||ord(a.x,b.x));
+ let l=mira(w,(t,q)=>t.includes(q));if(!l.length&&w.some(q=>q.length>3)){const pal=q=>t=>t.split(/[^a-z0-9]+/).find(p=>p.length>2&&cerca(p,q)),c=w.map(q=>{if(q.length<4)return q;for(const x of L){const p=pal(q)(fold(x.t+' '+x.n+' '+textos(x.s)));if(p)return p}return q});if(c.join()!==w.join()){l=mira(c,(t,q)=>t.includes(q));return{w:c,l}}}return{w,l}};
+const filaB=({x,e,de},w)=>{const v=vis(x),ds=de||x.n.replace(/\s+/g,' ')||v.map(a=>a.t).join(', ');return `<li class="r ${x.x?'x':''}" data-i="${x.id}" style="--g:${col(x)}"><span class="ck ${x.d===null?'nt':''}"><i></i></span><button class="go" data-bi="${x.id}" data-be="${e?e.id:''}"><span class="t">${marcado(x.t,w)}</span>${ds?`<small>${marcado(ds,w)}</small>`:''}</button>${x.d===null?'':`<span class="m ${x.d<0&&!x.x?'late':''}">${x.x?'Hecho':dl(x.d)}</span>`}${x.g!=='s'&&w.length?ico(gr(x.g).i,col(x)):''}</li>`};
+const pintaB=()=>{const v=bq.value.trim(),y=BR.scrollTop;if(!v){BR.innerHTML=G.map(g=>{const l=L.filter(x=>x.g===g.id&&!x.x).sort(ord);return l.length?`<h3>${ico(g.i,PAL[g.c][0])}${esc(g.n)} <em>${l.length}</em></h3><ul>${l.map(x=>filaB({x},[])).join('')}</ul>`:''}).join('');BR.scrollTop=y;return}
+ const{w,l}=encuentra(v);BR.innerHTML=l.length?`<ul>${l.map(o=>filaB(o,w)).join('')}</ul>`:`<p class="vac">No hay nada con «${esc(v)}».</p><button class="nun" data-bn>${MA2}Apuntar «${esc(v)}»</button>`};
+const abreB=()=>{popOff();$('.to').classList.remove('v');bq.value='';pintaB();BR.scrollTop=0;root.classList.add('bu');BQ.inert=false;trk.inert=$('.bar').inert=true;bq.focus({preventScroll:true})};
+const cierraB=(x0=0)=>{bq.blur();root.classList.remove('bu');BQ.inert=true;trk.inert=$('.bar').inert=false;render();if(x0)an(BQ,[{transform:`translateX(${x0}px)`,visibility:'visible',opacity:1},{transform:`translateX(${root.clientWidth+20}px)`,visibility:'visible',opacity:1}],260,'cubic-bezier(.3,.8,.3,1)')};
+// abre el apunte y, si lo que buscabas está dentro de su lista, lo señala
+const abreDe=(i,e)=>{const x=it(i),r=e&&busca(x,e);bq.blur();if(r)r.sup.forEach(s=>ple.delete(s.id));abre(i);if(!r)return;setTimeout(()=>{if(open!==i)return;const q=det.querySelector(`[data-e="${e}"]>.s`)||[...det.querySelectorAll('[data-fi]')].find(b=>b.dataset.fi===(r.sup[0]||r.s).g);if(!q)return;const o=bd(),b=o.getBoundingClientRect(),a=sin(q,o,b);if(a.bottom>b.bottom-20)desliza(o,a.bottom-b.bottom+b.height*.4);an(q,[{backgroundColor:'#edb53aaa'},{backgroundColor:'#edb53a00'}],1700,'ease')},calm?0:560)};
+
+// ---------- mantener pulsado un apunte lo suelta de su hilo, para llevarlo a otro grupo o a otra altura ----------
+const orden=x=>x.o??x.id;let lp=0,lpe=null,arR=0,abT=0;
+const noLp=()=>{clearTimeout(lp);lp=0;lpe?.li.classList.remove('pre');lpe=null};
+const prepara=e=>{noLp();const li=!tab&&!open&&!enB()&&e.target.closest('.p0 .r');if(!li||li.classList.contains('x')||e.target.closest('a'))return;lpe={li,id:+li.dataset.i,x:e.clientX,y:e.clientY,pid:e.pointerId,t:e.target};lp=setTimeout(()=>{li.classList.add('pre');lp=setTimeout(levanta,230)},190)};
+const levanta=()=>{const q=lpe;if(!q||!q.li.isConnected)return noLp();const x=it(q.id),a=q.li.getBoundingClientRect(),R=rr(),k0=donde(x);noLp();g=null;mv=true;
+ // aunque la fila se vuelva a pintar, el dedo sigue ligado a ella: así la página no se desplaza
+ q.t.addEventListener('touchmove',nada,{passive:false});
+ const gh=document.createElement('div');gh.className='vuela';gh.style.cssText=`left:${a.left-R.left}px;top:${a.top-R.top}px;width:${a.width}px;--g:${col(x)}`;const c=q.li.cloneNode(true);c.className='r';c.removeAttribute('data-f');c.removeAttribute('data-i');gh.append(c);root.append(gh);
+ AR={id:x.id,k0,k:null,ix:-1,gh,x0:q.x,y0:q.y,x:q.x,y:q.y,ab:null};root.classList.add('arra');try{root.setPointerCapture(q.pid)}catch{}
+ render();const s=fila(x.id);an(s,[0,-3,3,-2.500,2,0].map(d=>({transform:`translateX(${d}px)`})),300,'ease');an(gh.firstChild,[{transform:'none'},{transform:'translate(-3px,0) rotate(-.8deg)'},{transform:'translate(3px,-2px) rotate(.8deg)'},{transform:'translate(-2px,-4px) rotate(-.6deg)'},{transform:`translate(0,-${Math.round(a.height*.8)}px) scale(1.025)`}],460,'ease',{fill:'forwards'});empuja(k0,7);navigator.vibrate?.(12);
+ // cerca del borde de arriba o del de abajo, la página corre sola: despacio al principio
+ let en=0;const paso=()=>{if(!AR)return;const p=PG[0],b=p.getBoundingClientRect(),up=b.top+56-AR.y,dn=AR.y-(b.bottom-78),s=up>0&&p.scrollTop>0?-up:dn>0&&p.scrollTop<p.scrollHeight-p.clientHeight-1?dn:0;en=s?en+1:0;if(en>9){p.scrollTop+=Math.sign(s)*Math.min(10,1.500+Math.abs(s)*.11);coloca()}arR=requestAnimationFrame(paso)};arR=requestAnimationFrame(paso)};
+const llevaA=(x,y)=>{AR.x=x;AR.y=y;AR.gh.style.transform=`translate(${(x-AR.x0).toFixed(1)}px,${(y-AR.y0).toFixed(1)}px)`;coloca()};
+// las medidas no cuentan las animaciones en marcha, para que el hueco no baile
+const yDe=e=>{let y=0,q=e;while(q&&q!==trk){y+=q.offsetTop;q=q.offsetParent}return y-PG[0].scrollTop+trk.getBoundingClientRect().top};
+const otros=(k,x)=>L.filter(y=>y!==x&&!y.x&&donde(y)===k&&(!gf||y.g===gf)).sort(ord);
+const coloca=()=>{const x=it(AR.id),S=[...PG[0].querySelectorAll('.sec')];let k=null,s=null;for(const e of S)if(AR.y>=yDe(e)-4)s=e;if(s&&AR.y<yDe(S[0])-30)s=null;if(s)k=s.dataset.key;
+ const l=k?otros(k,x):[],cab=shut.has(k);let ix=-1;
+ if(k&&!cab&&!(AR.k0==='hoy'&&k!=='pin')){const d=k==='hoy'?{...x,d:0}:x;if(d.d!==null)ix=l.filter(y=>ord(y,d)<0).length;else{const f=[...s.querySelectorAll('ul .r')].filter(e=>e.dataset.i&&e.dataset.i!=x.id&&!e.classList.contains('x'));ix=Math.max(l.filter(y=>y.d!==null).length,f.filter(e=>yDe(e)+e.offsetHeight/2<AR.y).length)}
+  if(k===AR.k0&&ix===l.filter(y=>ord(y,x)<0).length)ix=-1}
+ if(k!==AR.k){clearTimeout(abT);if(cab)abT=setTimeout(()=>{if(!AR||AR.k!==k)return;const c=AR.ab;flip(()=>{const h=PG[0].querySelector(`[data-f="h${k}"]`),y=yDe(h);if(c&&c!==k)shut.add(c);shut.delete(k);AR.ab=k;render();PG[0].scrollTop+=yDe(PG[0].querySelector(`[data-f="h${k}"]`))-y},'h'+k);selloDe(k);empuja(k,4);coloca()},260)}
+ if(k!==AR.k||ix!==AR.ix){const n=k!==AR.k;AR.k=k;AR.ix=ix;flip(render,'hue');if(n&&k&&k!==AR.k0)selloDe(k)}};
+const sueltaAR=async no=>{const q=AR,x=it(q.id);AR=null;cancelAnimationFrame(arR);clearTimeout(abT);setTimeout(()=>mv=false,90);const k=q.k,mueve=!no&&k&&(q.ix>=0||k!==q.k0&&!shut.has(k)||k!==q.k0&&shut.has(k));let t='';
+ if(q.ab&&(!mueve||k!==q.ab))shut.add(q.ab);
+ if(mueve){const l=otros(k,x),mio=k===q.k0;if(!mio)guarda();if(k==='hoy')x.d=0;else if(k==='pin')x.pin=true;else{x.g=k;if(q.k0==='pin')x.pin=false}
+  if(x.d===null&&q.ix>=0){const a=l[q.ix-1],b=l[q.ix],p=a&&a.d===null?orden(a):null,n=b?orden(b):null;x.o=p!==null&&n!==null?(p+n)/2:p!==null?p+1:n!==null?n-1:orden(x)}
+  if(!mio)t=k==='hoy'?'Puesto para hoy':k==='pin'?'Fijado arriba':q.k0==='hoy'?`Ahora es de ${gr(k).n}. Sigue en Hoy por su fecha`:`Ahora en ${gr(k).n}`}
+ flip(render,'h'+donde(x));root.classList.remove('arra');const f=fila(x.id)||PG[0].querySelector(`[data-f="h${donde(x)}"]`),a=q.gh.getBoundingClientRect(),y=f?yDe(f):a.top;if(f&&f.dataset.i)f.style.opacity=0;
+ an(q.gh.firstChild,[{transform:getComputedStyle(q.gh.firstChild).transform},{transform:'none'}],280,SO,{fill:'forwards'});await an(q.gh,[{transform:q.gh.style.transform||'none',opacity:1},{transform:`translateY(${y-a.top+(parseFloat((q.gh.style.transform.match(/,\s*(-?[\d.]+)px/)||[])[1])||0)}px)`,opacity:1}],280,SO,{fill:'forwards'}).finished.catch(()=>{});q.gh.remove();if(f)f.style.opacity='';if(f&&f.dataset.i&&f.isConnected&&mueve)an(f,[{backgroundColor:col(x)+'44'},{backgroundColor:col(x)+'00'}],1100,'ease');
+ if(mueve){empuja(donde(x),5);if(k!==q.k0)selloDe(k)}if(t)aviso(t)};
 
 // ---------- dictar: se oye, se ve lo que se entiende y se añade solo al pulsar el botón ----------
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,OY=$('.oy'),DC=$('.dic');
@@ -901,7 +1025,7 @@ DC.onclick=e=>{e.stopPropagation();aEscribir()};
 // ---------- al lado del teléfono: el inventario, con cada cosa puesta en marcha ----------
 const q=s=>det.querySelector(s),por=t=>L.find(x=>x.t===t),toca=(e,ms=0)=>wait(ms).then(()=>{if(!e)return;e.click()});
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
-const limpio=async t=>{if(!VI.hidden){VI.hidden=true;VI.innerHTML='';det.inert=false}if(ng)noGrupo();popOff();modo(false);borr=null;if(open)await cierra();gf='';sel=null;mes=ini=0;dos=false;if(tab!==t){render();irA(t);await wait(480)}else render()};
+const limpio=async t=>{if(!VI.hidden){VI.hidden=true;VI.innerHTML='';det.inert=false}if(AR)await sueltaAR(true);if(ng)noGrupo();popOff();modo(false);borr=null;if(open)await cierra();if(enB())cierraB();gf='';sel=null;mes=ini=0;dos=false;if(tab!==t){render();irA(t);await wait(480)}else render()};
 const entra=async t=>{await limpio(0);const x=por(t);if(!x)return;muestra(x);render();const f=fila(x.id);aLaVista(f);await wait(f.getBoundingClientRect().bottom>rr().bottom-100?500:220);abre(x.id);await wait(620);return x};
 const INV=[['Con el teclado abierto',[
 ['Apuntar algo','El botón + sigue abajo, pero se escribe arriba, donde el teclado no llega. Grupo, día y hora tienen cada uno su fila; los tocas o los escribes, y el botón dice dónde va a quedar.',async()=>{await limpio(0);modo(true);await wait(500);for(const c of 'Comprar adaptador viaje mañana'){inp.value+=c;pinBus();await wait(34)}}],
@@ -912,7 +1036,7 @@ const INV=[['Con el teclado abierto',[
 ['Saber dónde estás escribiendo','Lo que tocas se marca y no se mueve si ya se ve. Solo sube lo justo cuando el teclado lo iba a tapar.',async()=>{const x=await entra('Maleta');const e=x&&q('.fil .s textarea');if(e){veo(e);enfoca(e)}}],
 ['Cancelar una nota','Si no escribes nada, desaparece sola. También puedes tocar Nota otra vez. Lo mismo pasa con elementos, enlaces y filtros vacíos.',async()=>{const x=await entra('Preparar el viaje');const e=x&&q(`[data-s="${x.s.at(-1)?.id}"]`);if(!e)return;enfoca(e);await toca(q('[data-b="no"]'),700)}]]],
 ['Dentro de un apunte',[
-['Volver','Siempre arriba a la izquierda, y dice adónde vuelves. En el móvil también puedes deslizar hacia la derecha.',async()=>{await entra('Medidas del salón');const b=q('.bk svg');if(b)an(b,[{transform:'none'},{transform:'translateX(-7px)'},{transform:'none'}],700,'ease',{iterations:2})}],
+['Volver','Siempre arriba a la izquierda, y dice adónde vuelves. En el móvil también puedes deslizar hacia la derecha desde cualquier punto.',async()=>{await entra('Medidas del salón');const b=q('.bk svg');if(b)an(b,[{transform:'none'},{transform:'translateX(-7px)'},{transform:'none'}],700,'ease',{iterations:2})}],
 ['Filtros','Cada uno es un bloque con su icono y su título, y de él cuelga lo suyo. Los botones se quedan arriba al bajar. Tocando el título lo editas o lo borras.',async()=>{const x=await entra('Maleta');if(!x)return;for(const f of ['Viaje largo','Frío'])if(!x.on.includes(f)){await toca(q(`[data-fi="${f}"]`),500);await wait(700)}}],
 ['Listas dentro de listas','Cada sublista cuelga de su elemento con un hilo más fino, en letra más pequeña. Se pliega tocando el recuento.',async()=>{await entra('Preparar el viaje');const b=q('.ct');if(b){await toca(b,300);await toca(q('.ct'),800)}}],
 ['Opciones de cada elemento','Salen arriba, siempre en el mismo sitio, para que la lista no se mueva: Nota, Dentro (otra lista), Sale con y Borrar.',async()=>{const x=await entra('Maleta');if(x&&x.s[0])enfoca(q(`[data-s="${x.s[0].id}"]`))}],
@@ -924,13 +1048,15 @@ const INV=[['Con el teclado abierto',[
 ['En Todo',[
 ['Filtrar por grupo','Los iconos de la cabecera. Toca uno y se queda solo ese grupo; tócalo otra vez para volver.',async()=>{await limpio(0);toca($('[data-gf="viaje"]'),100)}],
 ['Información de cada fila','Descripción, 1/3, foto, web y el icono de su grupo, siempre en ese orden.',async()=>{await limpio(0);await flip(()=>{shut.delete('casa');render()},'hcasa');empuja('casa',5);aLaVista(fila(por('Medidas del salón')?.id))}],
-['Buscar','En el mismo campo de apuntar: si ya tienes algo parecido, sale debajo y se abre al tocarlo.',async()=>{await limpio(0);modo(true);await wait(500);for(const c of 'maleta'){inp.value+=c;pinBus();await wait(60)}}],
-['Crear, cambiar y borrar grupos','El panel de iconos y colores, ahora con Borrar grupo abajo.',async()=>{await limpio(0);grupo('casa')}],
+['Hoy y Fijado','Dos bloques con fondo. No llevan hilo porque el hilo une apuntes del mismo grupo y aquí se mezclan; el grupo lo dicen el color del círculo y el icono.',async()=>{await limpio(0);PG[0].scrollTo({top:0,behavior:'smooth'});await wait(300);selloDe('hoy');await wait(350);selloDe('pin')}],
+['Buscar','La lupa de arriba. Busca en títulos, notas, listas, filtros, enlaces y hechos, aunque el grupo esté plegado o falte una letra, y dice dónde lo ha encontrado. Al tocarlo, te lo señala.',async()=>{await limpio(0);abreB();await wait(700);for(const c of 'pasaporte'){if(!enB())return;bq.value+=c;pintaB();await wait(90)}await wait(700);const b=BR.querySelector('[data-bi]');if(enB()&&b)b.click()}],
+['Llevar un apunte a otro grupo','Mantenlo pulsado: tiembla, se suelta del hilo y lo llevas con el dedo. El original se queda en su sitio, más claro, hasta que sueltas. Al pasar sobre un grupo se abre; sin fecha eliges la altura, y con fecha va a su día.',async()=>{await limpio(0);const x=por('Preguntas para la tutoría');if(!x||x.x)return;const g=x.g==='viaje'?'icai':'viaje';for(const k of G)shut.add(k.id);shut.delete(x.g);x.pin=false;flip(render,'h'+x.g);await wait(600);const li=fila(x.id);aLaVista(li,true);PG[0].scrollTop+=60;await wait(250);const a=li.getBoundingClientRect(),X=a.left+a.width*.4;lpe={li,id:x.id,x:X,y:a.top+a.height/2,pid:-1,t:li};levanta();if(!AR)return;await wait(650);const lleva=async(f,ms)=>{const n=Math.max(1,Math.round(ms/16)),y0=AR?AR.y:0;for(let i=1;i<=n&&AR;i++){const y=f();llevaA(X,y0+(y-y0)*(1-Math.pow(1-i/n,3)));await espera(16)}};await lleva(()=>yDe(PG[0].querySelector(`[data-f="h${g}"]`))+18,900);await espera(650);const v=otros(g,x).find(y=>y.d===null);if(AR&&v)await lleva(()=>{const e=fila(v.id);return e?yDe(e)+e.offsetHeight+4:AR.y},700);await espera(500);if(AR)await sueltaAR()}],
+['Crear, cambiar y borrar grupos','Cancelar y Crear quedan abajo, al alcance del pulgar. También se cierra arrastrando hacia abajo desde cualquier punto, y si habías escrito algo, Deshacer lo recupera.',async()=>{await limpio(0);grupo('casa')}],
 ['Deshacer','Aparece un momento sobre la barra al marcar, apuntar o borrar.',async()=>{await limpio(0);const x=por('Devolver el paquete');if(!x||x.x)return;muestra(x);render();await wait(350);marca(x.id)}]]],
 ['En Calendario',[
-['Ampliar a 2 semanas','El mes enseña un color por cada grupo que tiene algo ese día. Con 2 semanas se leen los títulos, sobre el color de su grupo.',async()=>{await limpio(1);toca($('[data-dos]'),500)}],
+['Ampliar a 2 semanas','El mes enseña un color por cada grupo que tiene algo ese día. Con 2 semanas se leen los títulos, sobre el color de su grupo. Se cambia con los dos iconos de arriba.',async()=>{await limpio(1);toca($('[data-vi="1"]'),500)}],
 ['Tocar un día','La lista se queda con ese día y el + apunta en él.',async()=>{await limpio(1);toca(PG[1].querySelector('[data-d="2"]'),150)}],
-['Lista por tramos','Atrasado, Hoy, Mañana, Próximos 7 días y Más adelante. Queda pulirla, como dijiste.',async()=>{await limpio(1);PG[1].scrollTo({top:200,behavior:calm?'auto':'smooth'})}]]]];
+['Lista por tramos','Atrasado, Hoy, Mañana, Próximos 7 días y Más adelante. Cada uno se pliega tocando su nombre.',async()=>{await limpio(1);PG[1].scrollTo({top:200,behavior:calm?'auto':'smooth'});await wait(500);toca(PG[1].querySelector('[data-tr]'));toca(PG[1].querySelector('[data-tr]'),1300).catch(()=>{})}]]]];
 const inv=document.getElementById('inv'),DEM=[];inv.innerHTML=INV.map(([t,l])=>`<h3>${t}</h3><ul>${l.map(([n,p,f])=>`<li><b>${n}</b><p>${p}</p>${f?`<button data-v="${DEM.push(f)-1}" aria-label="Ver ${esc(n.toLowerCase())}">Ver</button>`:'<span class="des">Después</span>'}</li>`).join('')}</ul>`).join('');
 const tb=document.getElementById('tec');if(dedos)tb.hidden=true;tb.onclick=()=>{tecla=!tecla;tb.setAttribute('aria-pressed',tecla);edita()};
 let ocu=false;inv.onclick=async e=>{const b=e.target.closest('button');if(!b||ocu)return;ocu=true;try{await DEM[+b.dataset.v]()}finally{ocu=false}};
@@ -941,5 +1067,106 @@ render();mide();botones();pos(0);irA(0);
 document.fonts?.ready.then(()=>{mide();botones();pos(pp);wake()});
 addEventListener('resize',()=>{pos(pp);if(open){grow();if(foco()&&det.contains(foco()))veo(foco())}wake()});
 if(dedos)document.addEventListener('touchstart',()=>{},{passive:true});
+
+// ---------- Claude ordena lo dicho: varias cosas de golpe, repartidas en apuntes ----------
+// Con una cosa corta el panel sigue como estaba. Con un volcado largo, el botón pasa a «Ordenar con Claude».
+{
+let SM=null,manera='',cor=false,his=[],pide=null,fijoR=null;
+const ALT=document.createElement('button'),LEY=document.createElement('div'),RSP=document.createElement('div');
+ALT.className='alt';ALT.dataset.alt='';ALT.hidden=true;LEY.className='ley';RSP.className='rsp';RSP.setAttribute('role','status');
+$('.nu').after(ALT);$('.bo').prepend(LEY);root.append(RSP);
+const quitaT=()=>{RSP.classList.remove('v');root.classList.remove('tj')};
+const hayC=()=>!!(SM||fijoR),larga=()=>{const t=entiende(inp.value).t.trim();return !LI.children.length&&(t.split(/\s+/).length>=10||(t.match(/,/g)||[]).length>=2)};
+const conC=()=>hayC()&&!!inp.value.trim()&&(cor||(manera?manera==='c':larga()));
+{const p0=pinBus,a0=apunta,m0=modo;
+pinBus=()=>{const v=inp.value.trim();if(!v)manera='';const c=conC(),era=bus.classList.contains('cld');
+ if(c&&!era){const h=$('.chs').offsetHeight+$('.qd').offsetHeight;if(h>60)bus.style.setProperty('--ex',h+'px')}
+ p0();bus.classList.toggle('cld',c);ALT.hidden=!hayC()||cor;ALT.style.visibility=v&&!LI.children.length?'':'hidden';
+ if(c){const n=$('.nu');n.disabled=!!pide;n.textContent=pide?'Ordenando…':cor?'Decírselo a Claude':'Ordenar con Claude';if(LEY.textContent!==inp.value){LEY.textContent=inp.value;LEY.scrollTop=1e5}const p=OY.querySelector('p');if(p&&/pulsar Añadir/.test(p.textContent))p.textContent='Sigue hablando lo que quieras. Al acabar, pulsa el botón.'}
+ ALT.textContent=c?'Guardarlo tal cual, en un solo apunte':'Ordenar con Claude'};
+apunta=()=>{if(pide)return;if(conC())return ordena(inp.value);a0()};
+modo=(o,m)=>{if(!o&&pide){pide.abort();pide=null;root.classList.remove('pen')}if(!o){manera='';cor=false;inp.placeholder='Qué quieres apuntar'}else quitaT();m0(o,m)}}
+ALT.onclick=e=>{e.stopPropagation();manera=conC()?'a':'c';if(manera==='c')apunta();else pinBus()};
+
+// ---------- los cambios que Claude puede hacer en la app ----------
+const str=(v,n=6000)=>typeof v==='string'||typeof v==='number'?String(v).trim().slice(0,n):'',arr=v=>Array.isArray(v)?v.slice(0,80):[],igual=(a,b)=>fold(str(a))===fold(str(b));
+const isoD=n=>{const d=dia(n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},deIso=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(str(s));return m?dif(new Date(+m[1],m[2]-1,+m[3],12)):null},horaD=v=>/^\d\d?:\d\d$/.test(str(v))?str(v).padStart(5,'0'):'';
+const elem=(a,f,p=0)=>arr(a).map(e=>{const o=e&&typeof e==='object'?e:{t:e};return{id:nid++,t:str(o.t,300),g:p?'':f(o.filtro),x:false,n:str(o.nota,1000),s:p<2?elem(o.dentro,f,p+1):[]}}).filter(e=>e.t);
+const conF=x=>q=>{q=str(q,40);if(!q)return'';let f=x.f.find(y=>igual(y,q));if(!f)x.f.push(f=q);if(!x.on.includes(f))x.on.push(f);return f};
+const ejecuta=ops=>{const mg={},mi={},CH=new Map,gid=i=>mg[i]||(G.some(g=>g.id===i)?i:''),ap=i=>it(mi[i]??i),nota=(x,q)=>{const o=CH.get(x.id);CH.set(x.id,{x,q:o?.nuevo?o.q:q,nuevo:o?.nuevo})};
+const cu=x=>x.d===null?gr(x.g).n:(t=>t[0].toUpperCase()+t.slice(1))(dl(x.d))+(x.h?', '+x.h:'');
+const OP={
+grupo:o=>{const n=str(o.nombre,28);if(!n)return;const y=G.find(g=>igual(g.n,n));if(y){mg[o.id]=y.id;return}const u=G.map(g=>g.c),c=PAL.findIndex((_,k)=>!u.includes(k)),i=sugiere(n),id='k'+nid++;mg[o.id]=id;G.splice(G.length-1,0,{id,n,i:i<0?nIc('Estrella'):i,c:c<0?G.length%PAL.length:c})},
+apunte:o=>{const t=str(o.titulo,300);if(!t)return;const x=A(gid(o.grupo)||'s',t,deIso(o.fecha),{h:horaD(o.hora),n:str(o.nota),u:url(str(o.enlace))?str(o.enlace):'',pin:o.fijado===true});if(x.d===null)x.h='';x.s=elem(o.lista,conF(x));L.push(x);if(o.id)mi[o.id]=x.id;CH.set(x.id,{x,q:cu(x),nuevo:true})},
+elementos:o=>{const x=ap(o.id);if(!x)return;const f=conF(x),g=f(o.filtro),l=elem(o.lista,f);l.forEach(e=>e.g=e.g||g);let en=null;if(o.dentro_de)hondo(x.s,e=>{if(!en&&igual(e.t,o.dentro_de))en=e});if(en)l.forEach(e=>e.g='');(en?en.s:x.s).push(...l);if(l.length)nota(x,`${l.length} más${g?' en '+g:''}`)},
+activar:o=>{const x=ap(o.id);if(!x)return;x.on=x.f.filter(f=>arr(o.filtros).some(q=>igual(q,f)));if(!CH.has(x.id))nota(x,x.on.join(', ')||'Sin filtros')},
+marcar:o=>{const x=ap(o.id);if(!x)return;let n=0;hondo(x.s,e=>{if(arr(o.lista).some(q=>igual(q,e.t))){e.x=o.hecho!==false;n++}});if(n)nota(x,o.hecho===false?`${n} sin marcar`:n===1?'1 hecho':n+' hechos')},
+quitar:o=>{const x=ap(o.id);if(!x)return;let n=0;const r=e=>{e.s=e.s.filter(s=>{const k=arr(o.lista).some(q=>igual(q,s.t));if(k)n++;else r(s);return!k})};r(x);if(n)nota(x,`${n} menos`)},
+cambiar:o=>{const x=ap(o.id);if(!x)return;if(str(o.titulo))x.t=str(o.titulo,300);if('fecha'in o)x.d=deIso(o.fecha);if('hora'in o)x.h=horaD(o.hora);if(x.d===null)x.h='';if(gid(o.grupo))x.g=gid(o.grupo);if('nota'in o)x.n=str(o.nota);if(str(o.enlace)&&url(str(o.enlace)))x.u=str(o.enlace);if('fijado'in o)x.pin=!!o.fijado;if('hecho'in o)x.x=!!o.hecho;nota(x,x.x?'Hecho':'hecho'in o||'fecha'in o||'hora'in o||'grupo'in o?cu(x):'fijado'in o?(x.pin?'Fijado':'Sin fijar'):'nota'in o?'Ampliado':'Cambiado')},
+borrar:o=>{const x=ap(o.id),i=L.indexOf(x);if(i<0)return;L.splice(i,1);CH.set(x.id,{x,q:'Borrado',fuera:true})}};
+for(const o of arr(ops))if(o&&OP[o.op])OP[o.op](o);return[...CH.values()]};
+
+// ---------- lo que se le cuenta a Claude ----------
+const REG=`Eres Claude, dentro de BrainDump, la app de apuntes de quien te habla. Te suelta en voz alta lo que tiene en la cabeza y tú lo dejas ordenado en la app. El texto viene de un dictado: puede traer muletillas, palabras mal oídas y poca puntuación.
+
+CÓMO ES LA APP
+Todo es un apunte: título y, si hace falta, fecha, hora, nota, enlace y una lista. Los apuntes van en grupos; "s" es Sin grupo. Un elemento de la lista puede llevar una nota corta y otra lista dentro, hasta dos niveles. Una lista puede tener filtros: lo que no lleva filtro sale siempre y cada filtro activo añade lo suyo.
+
+REGLAS
+1. Recoge todo lo que dice, sin dejarte nada, y guárdalo directamente.
+2. No inventes tareas, elementos, fechas ni horas. No partas en pasos lo que cuenta como una sola cosa. Quita del título la fecha y la hora, y escribe títulos cortos con sus palabras.
+3. Lo que no lleve una fecha dicha se guarda sin fecha: ni la propongas ni preguntes por ella, tampoco en un proyecto con entrega. Reparte fechas solo si te lo pide.
+4. Mira antes lo que ya tiene. Si hay una lista o un grupo de eso, úsalo y no repitas lo que ya está. En una lista reutilizable que ya existe, como la maleta, crea un filtro con el nombre de la ocasión solo con lo que falte, y deja activos ese filtro y los que contengan cosas que ha nombrado.
+5. Un proyecto o tema con varias tareas propias es un grupo nuevo, con un apunte por tarea. Lo que se hace de una vez (maleta, compra) es un apunte con lista. Lo demás, apuntes sueltos en el grupo que encaje, o en "s".
+6. Una idea larga es un solo apunte: título corto y en la nota todo lo que ha dicho, limpio de muletillas pero sin resumir.
+7. Cambia, completa o borra solo lo que pida. Si no está claro a qué se refiere, no lo toques y pregunta. Como mucho una pregunta, al final, con 2 o 3 opciones cortas, y solo si hace falta. Haz todo lo demás antes.
+8. Si corrige lo que acabas de hacer, arréglalo con los cambios que hagan falta.
+9. La respuesta es de una o dos frases cortas, en español de España y natural: qué has guardado y dónde. Debajo ya sale la lista de cambios, no la repitas. Si solo pregunta por sus apuntes, contesta y no cambies nada.
+
+FORMATO: contesta solo con un objeto JSON, sin nada más:
+{"respuesta":"...","opciones":[],"cambios":[]}
+Cambios posibles, en orden:
+{"op":"grupo","id":"g1","nombre":"..."}
+{"op":"apunte","id":"n1","grupo":"id del grupo","titulo":"...","fecha":"AAAA-MM-DD o null","hora":"HH:MM o null","nota":"","enlace":"","lista":[{"t":"...","filtro":"","nota":"","dentro":[{"t":"..."}]}]}
+{"op":"elementos","id":"id del apunte","filtro":"nombre o vacío","dentro_de":"texto del elemento o vacío","lista":[{"t":"..."}]}
+{"op":"activar","id":"id del apunte","filtros":["todos los que quedan activos"]}
+{"op":"marcar","id":"id del apunte","lista":["texto del elemento"],"hecho":true}
+{"op":"quitar","id":"id del apunte","lista":["texto del elemento"]}
+{"op":"cambiar","id":"id del apunte", y solo lo que cambia: "titulo","fecha","hora","grupo","nota" (entera, con lo anterior),"enlace","fijado","hecho"}
+{"op":"borrar","id":"id del apunte"}`;
+const estado=()=>{const f=e=>({t:e.t,...e.g&&{filtro:e.g},...e.x&&{hecho:true},...e.n&&{nota:e.n},...e.s.length&&{dentro:e.s.map(f)}});return JSON.stringify({grupos:G.map(g=>({id:g.id,nombre:g.n})),apuntes:L.map(x=>({id:String(x.id),grupo:x.g,titulo:x.t,...x.d!==null&&{fecha:isoD(x.d)},...x.h&&{hora:x.h},...x.n&&{nota:x.n},...x.u&&{enlace:x.u},...x.pin&&{fijado:true},...x.x&&{hecho:true},...x.f.length&&{filtros:x.f,activos:x.on},...x.s.length&&{lista:x.s.map(f)}}))})};
+const dias22=()=>Array.from({length:22},(_,n)=>`${WL[dia(n).getDay()].toLowerCase()} ${isoD(n)}`).join(', ');
+const leeJ=t=>{const o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(!o||typeof o!=='object')throw 0;return o};
+
+// ---------- ordenar, y enseñar dónde ha quedado cada cosa ----------
+const tarj=(r,ch=[],op=[],des=false)=>{RSP.classList.remove('es');if(ch.length>1&&ch.every(c=>c.x.g===ch[0].x.g))ch.forEach(c=>{if(c.q===gr(c.x.g).n)c.q='Sin fecha'});RSP.innerHTML=`<div><p>${esc(r)}</p>${ch.length?`<ul>${ch.map(c=>`<li class="${c.fuera?'bo1':''}"><button data-ir="${c.fuera?'':c.x.id}">${ico(gr(c.x.g).i,col(c.x))}<span>${esc(c.x.t)}</span><em>${esc(c.q)}</em></button></li>`).join('')}</ul>`:''}<div class="ops">${op.map(o=>`<button data-op1>${esc(o)}</button>`).join('')}</div></div><div class="fin">${des?'<button data-de1>Deshacer</button>':''}<button data-co>Corregir</button><button data-ls>Listo</button></div>`;RSP.classList.add('v')};
+const enCurso=t=>{RSP.innerHTML=`<p>${t}</p>`;RSP.classList.add('v','es')};
+const FALLA={rate_limited:'Has llegado al límite de uso de Claude por ahora.',not_granted:'Para ordenar, Claude necesita tu permiso en esta página.'};
+const ordena=async t=>{t=t.trim();if(!t||pide)return;const q=pide=new AbortController(),panel1=root.classList.contains('ad'),fr=fijoR;calla();foco()?.blur();if(panel1){root.classList.add('pen');pinBus()}else enCurso('Ordenando…');
+try{let o;if(fr){await espera(1100);o=fr.shift();if(!fr.length)fijoR=null;if(o.elige){const y=por(t);o=y?{respuesta:`He borrado «${t}».`,cambios:[{op:'borrar',id:y.id}]}:{respuesta:'Vale, no quito ninguno.'}}}else{const r=await SM([{role:'user',content:REG},{role:'assistant',content:'Entendido. Contestaré solo con el JSON.'},...his.slice(-6),{role:'user',content:`Hoy es ${WL[H0().getDay()].toLowerCase()} ${isoD(0)}. Próximos días: ${dias22()}.\n\nLo que hay ahora en la app:\n${estado()}\n\nLo que acaba de decir:\n${t}`}],{signal:q.signal,cache:false});o=leeJ(r.text)}
+ if(pide!==q)return;pide=null;root.classList.remove('pen');const re=str(o.respuesta,900)||'Hecho.';his.push({role:'user',content:t},{role:'assistant',content:JSON.stringify({respuesta:re,cambios:arr(o.cambios)})});
+ if(panel1)modo(false);if(open)await cierra();if(tab)irA(0);guarda();let ch=[];root.classList.add('tj');
+ flip(()=>{ch=ejecuta(o.cambios);if(gf&&ch.some(c=>c.x.g!==gf))gf='';sel=null;ch.forEach(c=>{if(!c.fuera){shut.delete(donde(c.x));if(c.x.x)ver.add(donde(c.x))}});render()},'hhoy');
+ const vi=ch.filter(c=>!c.fuera),f0=vi.map(c=>PG[0].querySelector(`[data-i="${c.x.id}"]`)).filter(Boolean).sort((a,b)=>a.offsetTop-b.offsetTop);f0.forEach((li,i)=>an(li,[{backgroundColor:col(it(+li.dataset.i))+'55'},{backgroundColor:col(it(+li.dataset.i))+'00'}],2600,'ease',{delay:calm?0:i*60,fill:'backwards'}));
+ new Set(vi.map(c=>donde(c.x))).forEach(k=>{empuja(k,5);selloDe(k)});if(f0[0]){const p=PG[0];p.scrollBy({top:f0[0].getBoundingClientRect().top-p.getBoundingClientRect().top-96,behavior:calm?'auto':'smooth'})}
+ tarj(re,ch,arr(o.opciones).slice(0,3).map(x=>str(x,60)).filter(Boolean),ch.length>0)}
+catch(e){if(pide!==q)return;pide=null;root.classList.remove('pen');const m=(FALLA[e?.code]||'Claude no ha podido ordenarlo ahora.')+' Lo dicho sigue aquí.';if(panel1){OY.innerHTML=`<p>${m}</p>`;pinBus()}else tarj(m)}};
+RSP.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if('op1'in D)ordena(b.textContent);
+ else if('ir'in D){if(!D.ir)return;quitaT();const x=it(+D.ir);if(x)abre(x.id)}
+ else if('de1'in D){quitaT();deshace();his.push({role:'user',content:'Deshaz eso.'},{role:'assistant',content:'{"respuesta":"Deshecho.","cambios":[]}'});aviso('Deshecho, todo como antes',false)}
+ else if('co'in D){modo(true);cor=true;inp.placeholder='Dile a Claude qué cambia';pinBus()}
+ else quitaT()};
+try{window.claude?.use?.('sample')?.then(s=>{if(s){SM=(...a)=>s(...a);if(root.classList.contains('ad'))pinBus()}},()=>{})}catch{}
+
+// ---------- ejemplos del inventario: el dictado y la respuesta están escritos, no gastan uso ----------
+const ejem=async(t,rs)=>{await limpio(0);quitaT();his=[];fijoR=rs();const w=t().split(' '),z=[];for(let i=0;i<w.length;i+=3)z.push(w.slice(i,i+3).join('\u00a0'));oye(z.join(' '));const q=vz;while(vz===q&&!q.fin)await espera(150);await espera(900);if(vz!==q){fijoR=null;return}apunta();while(pide)await espera(150);await espera(500)};
+const fe1=n=>`${dia(n).getDate()} de ${MES[dia(n).getMonth()].toLowerCase()}`,CLA=[
+['Maleta para Seúl','Dices todo lo que te llevas. Claude ve que ya tienes la lista Maleta, no repite lo que está y crea el filtro Seúl con lo que falta.',()=>ejem(()=>'Tengo que hacer la maleta para Seúl, me llevo el pasaporte, el cargador, el adaptador, el abrigo, la tarjeta de transporte, wones en efectivo, un paraguas plegable, la guía y parches de calor',()=>{const id=por('Maleta').id;return[{respuesta:'He aprovechado tu lista Maleta: lo que no estaba va en un filtro nuevo, Seúl. También he activado Viaje largo y Frío.',cambios:[{op:'elementos',id,filtro:'Seúl',lista:['Tarjeta de transporte','Wones en efectivo','Paraguas plegable','Guía','Parches de calor']},{op:'activar',id,filtros:['Avión','Viaje largo','Frío','Seúl']}]}]})],
+['Un proyecto','Crea un grupo con una tarea por cada cosa que has dicho. Lo que no lleva fecha se queda sin fecha.',()=>{const h=prox(4)+(prox(4)<4?7:0),e=h+21;return ejem(()=>`Tengo que hacer el proyecto de robótica, el jueves ${fe1(h)} hablo con el tutor, luego hay que comprar los motores, montar la base, programar los sensores, hacer las pruebas y escribir la memoria, y se entrega el ${fe1(e)}`,()=>[{respuesta:'He creado el grupo Proyecto de robótica con siete apuntes. Tienen fecha los dos que has dicho.',cambios:[{op:'grupo',id:'g1',nombre:'Proyecto de robótica'},...[['Hablar con el tutor',h],['Comprar los motores'],['Montar la base'],['Programar los sensores'],['Hacer las pruebas'],['Escribir la memoria'],['Entregar el proyecto',e]].map(([t,d],i)=>({op:'apunte',id:'n'+i,grupo:'g1',titulo:t,fecha:d===undefined?null:isoD(d)}))]}])}],
+['De todo un poco','Varias cosas sin relación en un solo dictado. Cada una va a su sitio y la idea larga se guarda entera.',()=>ejem(()=>'A ver, mañana tengo que llamar al dentista, el viernes a las nueve de la noche ceno con Ana, hay que comprar pilas, y se me ha ocurrido una app que te diga qué cocinar con lo que tienes en la nevera, que le hagas una foto y te dé tres recetas',()=>[{respuesta:'Guardado: dos cosas con fecha, las pilas en Casa y la idea de la app entera.',cambios:[{op:'apunte',grupo:'s',titulo:'Llamar al dentista',fecha:isoD(1)},{op:'apunte',grupo:'s',titulo:'Cenar con Ana',fecha:isoD(prox(5)),hora:'21:00'},{op:'apunte',grupo:'casa',titulo:'Comprar pilas'},{op:'apunte',grupo:'s',titulo:'App para cocinar con lo de la nevera',nota:'Una app que te diga qué cocinar con lo que tienes en la nevera. Le haces una foto y te da tres recetas.'}]}])],
+['Cuando duda','Hace todo lo que está claro y pregunta solo lo que no sabe, con las respuestas para tocar.',()=>ejem(()=>'Lo del fontanero pásalo al lunes, ya he devuelto el paquete, y quita lo de Seúl',()=>[{respuesta:'Hecho. De Seúl tienes dos apuntes, ¿cuál quito?',opciones:['Revisar vuelos a Seúl','Sitios para ver en Seúl','Ninguno'],cambios:[{op:'cambiar',id:por('Llamar al fontanero').id,fecha:isoD(prox(1))},{op:'cambiar',id:por('Devolver el paquete').id,hecho:true}]},{elige:true}])]];
+{const n0=DEM.length;inv.insertAdjacentHTML('afterbegin',`<h3>Hablar y que Claude lo ordene</h3><ul>${CLA.map(([n,p],i)=>`<li><b>${n}</b><p>${p}</p><button data-v="${n0+i}" aria-label="Ver ${esc(n.toLowerCase())}">Ver</button></li>`).join('')}</ul>`);CLA.forEach(c=>DEM.push(c[2]))}
+}
 }
 </script></body></html>
