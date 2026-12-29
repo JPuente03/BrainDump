@@ -352,12 +352,13 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 .lu{margin-right:6px}.tt .lu svg{width:23px}
 .baj{position:absolute;left:16px;right:16px;top:12px;height:46px;z-index:2;display:flex;align-items:center;padding-left:15px;border-radius:23px;background:var(--suelo);font-size:17px;color:var(--mu);opacity:0;transform:translateY(-58px);pointer-events:none}.baj svg{width:20px;height:20px;margin-right:9px;transition:transform .35s var(--mue)}.baj.ya{color:var(--ink)}.baj.ya svg{transform:scale(1.22) rotate(-8deg)}
 .bsq{position:absolute;inset:0;z-index:4;background:#fff;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;border-radius:inherit}
+.bsq.hoj{transition:none!important;border-radius:0 0 26px 26px;box-shadow:0 12px 44px #1b3b4140}
 .bu .bsq{visibility:visible;opacity:1;transition:opacity .16s,visibility 0s}
 .bqc{flex:none;position:relative;display:flex;align-items:center;padding:12px 8px 8px 16px}.bqc svg{position:absolute;left:31px;width:20px;color:var(--mu);pointer-events:none}
 .bqc input{flex:1;height:46px;padding:0 14px 0 44px;font-size:17px;border-radius:23px;background:var(--suelo);-webkit-appearance:none;appearance:none}.bqc input::-webkit-search-cancel-button{display:none}
 .bqc button{height:46px;padding:0 10px 0 14px;font-weight:600;color:var(--mu)}
 .bqr{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;padding:0 16px 40px}.bqr::-webkit-scrollbar{display:none}
-.bqr h3{display:flex;align-items:center;gap:9px;height:38px;margin-top:6px;font-size:15px}.bqr h3 .ic{margin-left:5px}.bqr h3 em{font-style:normal;font-weight:500;color:var(--mu);font-size:14px}
+.bqr h3{display:flex;align-items:center;gap:9px;height:38px;margin-top:6px;font-size:15px}.bqr h3 .ic{margin-left:5px}.bqr h3:not(:has(.ic)){padding-left:6px;margin-top:0;font-size:14px;font-weight:600;color:var(--mu)}.bqr h3 em{font-style:normal;font-weight:500;color:var(--mu);font-size:14px}
 .bqr mark{background:color-mix(in srgb,var(--hoy) 48%,#fff);color:var(--ink);border-radius:4px;box-shadow:0 0 0 1.500px color-mix(in srgb,var(--hoy) 48%,#fff)}
 .bqr .vac{padding:14px 5px 4px}.nun{display:flex;align-items:center;gap:10px;height:46px;padding:0 5px;font-weight:650;max-width:100%}.nun svg{flex:none;width:18px}
 /* arrastrar un apunte */
@@ -428,14 +429,14 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 <link rel="manifest" href="manifest.webmanifest">
 <style>@media(max-width:500px){html{background:#fff}#ops{box-sizing:border-box;padding-top:env(safe-area-inset-top)!important;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 14px))!important}}</style>
 <style>
-@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 30 dic, 00:46";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
+@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 30 dic, 00:51";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
 #nueva{position:fixed;z-index:99;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 100px);display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:26px;background:#1b1a21;color:#fff;font:500 14px/18px "Instrument Sans",sans-serif;box-shadow:0 8px 24px #0003}
 #nueva span{flex:1}#nueva button{flex:none;height:36px;padding:0 14px;border:0;border-radius:18px;background:#fff;color:#1b1a21;font:inherit;font-weight:700}#nueva .x{background:none;color:#fff;padding:0 8px;font-weight:500}
 </style>
 <script>
 // Al abrir la app, o al volver a ella, mira si hay una versión más reciente.
 // Si aún no se ha tocado nada, se recarga sola; si no, avisa, porque al recargar se pierde lo apuntado.
-{const V='c43e4cef43';let usada=false,mirando=false,luego='';
+{const V='3da4718cd2';let usada=false,mirando=false,luego='';
 for(const e of['pointerdown','touchstart','keydown','input'])addEventListener(e,x=>{if(x.isTrusted)usada=true},{capture:true,passive:true});
 const pon=async v=>{try{sessionStorage.setItem('ver',v)}catch{}try{await fetch('./',{cache:'reload'})}catch{}location.replace('./?v='+v)};
 const avisa=v=>{if(document.getElementById('nueva'))return;const d=document.createElement('div');d.id='nueva';d.setAttribute('role','status');
@@ -881,10 +882,10 @@ let toque=null;
 root.addEventListener('touchstart',e=>{const t=e.touches[0];dedo=true;toque={x:t.clientX,y:t.clientY,o:e.target,s:PG[0].scrollTop};if(e.touches.length>1||t.clientX<16)nada(e)},{passive:false});
 // al arrastrar la página se guarda el teclado, como en las apps del iPhone
 // en cuanto el gesto es de lado, Safari ya no puede quedárselo para desplazar la página
-root.addEventListener('touchmove',e=>{if(e.touches.length>1||g&&g.on||AR)return nada(e);tira(e);const f=foco();if(f&&toque&&toque.o!==f&&Math.abs(e.touches[0].clientY-toque.y)>26&&toque.o.closest('.bd,.gi'))f.blur()},{passive:false});
+root.addEventListener('touchmove',e=>{if(e.touches.length>1||g&&g.on||AR)return nada(e);tira(e);const f=foco();if(f&&toque&&toque.o!==f&&Math.abs(e.touches[0].clientY-toque.y)>26&&toque.o.closest('.bd,.gi,.bqr'))f.blur()},{passive:false});
 // en una lista que se desplaza dentro de un panel: arriba del todo, tirar hacia abajo ya mueve el panel; si estaba más abajo, primero sube y al llegar arriba sigue con el panel
 let hj=null;
-const tira=e=>{const t=e.touches[0];if(toque&&!g?.on&&alTope(g)&&t.clientY>toque.y&&t.clientY-toque.y>Math.abs(t.clientX-toque.x))return nada(e);const o=toque&&toque.o.closest('.gi');if(!o||!ng)return;const y=t.clientY;if(g&&!g.on&&o.scrollTop<=0&&y>toque.y&&y-toque.y>Math.abs(t.clientX-toque.x))return nada(e);
+const tira=e=>{const t=e.touches[0];if(toque&&!g?.on&&alTope(g)&&t.clientY>toque.y&&t.clientY-toque.y>Math.abs(t.clientX-toque.x))return nada(e);if(toque&&g&&!g.on&&g.m==='q'&&g.fin&&toque.y-t.clientY>Math.abs(t.clientX-toque.x))return nada(e);const o=toque&&toque.o.closest('.gi');if(!o||!ng)return;const y=t.clientY;if(g&&!g.on&&o.scrollTop<=0&&y>toque.y&&y-toque.y>Math.abs(t.clientX-toque.x))return nada(e);
  if(g&&g.on||o.scrollTop>0){if(hj){hj=null;root.classList.remove('arrs');pan.style.transform=''}return}
  if(!hj){hj={y,d:0};return}hj.d=Math.max(0,y-hj.y);if(hj.d>4){root.classList.add('arrs');pan.style.transform=`translateY(${hj.d}px)`}};
 for(const t of['touchend','touchcancel'])root.addEventListener(t,()=>{const s=toque?.s;dedo=false;toque=null;
@@ -900,13 +901,14 @@ const baja=d=>{const y=112*(1-Math.exp(-d/100)),ya=d>TOPE;PG[0].style.transform=
 root.onmousedown=e=>{const t=e.target;if(!campo(t)&&!t.closest('label')&&t.closest('.acc,.bo,.kb,.dh .li,.pop,.pie')||t.closest('.enq button'))e.preventDefault();encampo=!!campo(t);if(encampo&&open&&t!==foco()&&det.contains(t)&&!t.closest('.fl'))veo(t,t.classList.contains('no')?e.clientY:undefined)};
 // un segundo dedo no interrumpe el gesto del primero; y si se perdió el final de un gesto, se remata antes de empezar otro
 const rueda=t=>{const o=t.closest('.lit,.dic,.gi');return o&&o.scrollHeight>o.clientHeight+1?o:null};
-root.onpointerdown=e=>{if(AR)return;if(g&&g.on){if(!e.isPrimary)return;suelta(true)}mv=false;if(e.button)return;const t=e.target,m=t.closest('.pop,.kb,.elg,.elv')?null:t.closest('.fg')?'f':t.closest('.vis')?'v':t.closest('.pan')||ng&&t.closest('.velo')?'g':t.closest('.bus,.velo')?(rueda(t)?null:'b'):t.closest('.bsq')?'q':t.closest('[data-tir]')?'h':t.closest('[data-sw]')?'c':t.closest('.trk')?'t':t.closest('.det')&&(e.pointerType==='touch'||!campo(t))?'r':null;g=m?{m,id:e.pointerId,x0:e.clientX,t0:e.timeStamp,x:e.clientX,y:e.clientY,p0:pp,l:e.clientX,t:e.timeStamp,d:0,v:0,s0:PG[0].scrollTop,sc:m==='g'?rueda(t):null}:null};
+root.onpointerdown=e=>{if(AR)return;if(g&&g.on){if(!e.isPrimary)return;suelta(true)}mv=false;if(e.button)return;const t=e.target,m=t.closest('.pop,.kb,.elg,.elv')?null:t.closest('.fg')?'f':t.closest('.vis')?'v':t.closest('.pan')||ng&&t.closest('.velo')?'g':t.closest('.bus,.velo')?(rueda(t)?null:'b'):t.closest('.bsq')?'q':t.closest('[data-tir]')?'h':t.closest('[data-sw]')?'c':t.closest('.trk')?'t':t.closest('.det')&&(e.pointerType==='touch'||!campo(t))?'r':null;g=m?{m,id:e.pointerId,x0:e.clientX,t0:e.timeStamp,x:e.clientX,y:e.clientY,p0:pp,l:e.clientX,t:e.timeStamp,d:0,v:0,s0:PG[0].scrollTop,fin:m==='q'&&(e.pointerType==='mouse'||!!t.closest('.bqc')||!quedaB()),sc:m==='g'?rueda(t):null}:null};
 root.addEventListener('pointerdown',e=>{if(e.isPrimary&&!e.button)prepara(e);else noLp()});
-root.onpointermove=e=>{if(AR)return llevaA(e.clientX,e.clientY);if(lpe&&Math.hypot(e.clientX-lpe.x,e.clientY-lpe.y)>8)noLp();if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,ax=Math.abs(dx),ay=Math.abs(dy),V='gvbhl'.includes(g.m);
+root.onpointermove=e=>{if(AR)return llevaA(e.clientX,e.clientY);if(lpe&&Math.hypot(e.clientX-lpe.x,e.clientY-lpe.y)>8)noLp();if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,ax=Math.abs(dx),ay=Math.abs(dy),V='gvbhls'.includes(g.m);
  // de lado o hacia abajo: gana la dirección que más avanza; si está muy igualado se espera un poco antes de decidir
  if(!g.on){const m=Math.max(ax,ay);if(m<(g.m==='h'?6:V?12:8))return;
   // en Todo, con la lista arriba del todo, tirar hacia abajo desde cualquier punto trae la búsqueda
   if(alTope(g)&&dy>0&&ay>ax*1.150){g.m='l';g.on=mv=true;g.v=dy/Math.max(1,e.timeStamp-g.t0);g.d=dy;baja(dy);g.l=e.clientY;g.t=e.timeStamp;try{root.setPointerCapture(e.pointerId)}catch{}return}
+  if(g.m==='q'&&dy<0&&ay>ax*1.150){if(!g.fin){foco()?.blur();g=null;return}g.m='s';g.on=mv=true;g.v=dy/Math.max(1,e.timeStamp-g.t0);g.d=dy;subeB(dy);g.l=e.clientY;g.t=e.timeStamp;try{root.setPointerCapture(e.pointerId)}catch{}return}
   if(g.m==='f'){g=null;return}
   // de lado sobre el tirador, se desliza la pestaña como en el resto
   if(g.m==='h'&&ax>ay){g.m='t';return}
@@ -919,6 +921,7 @@ root.onpointermove=e=>{if(AR)return llevaA(e.clientX,e.clientY);if(lpe&&Math.hyp
  const ve=V?dy:dx,dt=Math.max(1,e.timeStamp-g.t);g.v=((V?e.clientY:e.clientX)-g.l)/dt*.6+g.v*.4;
  if(g.m==='g'){g.d=Math.max(0,dy);root.classList.add('arrs');pan.style.transform=`translateY(${g.d}px)`}
  else if(g.m==='l'){g.d=Math.max(0,dy);baja(g.d)}
+ else if(g.m==='s'){g.d=Math.min(0,dy);subeB(g.d)}
  // hacia arriba, dos semanas; hacia abajo, el mes. Si ya está así, solo cede un poco
  else if(g.m==='h'){g.d=dy;const va=dos?dy>0:dy<0;$('.tir').classList.toggle('on',va&&Math.abs(dy)>44);$('.hoja').style.transform=`translateY(${va?Math.sign(dy)*Math.min(70,Math.abs(dy)*.6):dy*.08}px)`}
  else if(g.m==='b'){g.d=dy;root.classList.add('arrs');bus.style.transform=`translateY(${dy<0?dy:dy*.12}px)`}
@@ -931,11 +934,12 @@ root.onpointermove=e=>{if(AR)return llevaA(e.clientX,e.clientY);if(lpe&&Math.hyp
 // al soltar: un gesto rápido manda; si es lento, basta con haber movido la página una octava parte. corte = lo interrumpió el sistema
 const suelta=(corte,h)=>{const q=g;g=null;if(!q||!q.on)return;setTimeout(()=>mv=false,60);if(corte||h-q.t>120)q.v=0;
  // en un gesto corto y rápido llegan pocos avisos del dedo: cuenta también la velocidad media
- else if('gvbhl'.includes(q.m)){const me=(q.d||0)/Math.max(1,h-q.t0);if(Math.abs(me)>Math.abs(q.v)&&me*q.v>=0)q.v=me}
+ else if('gvbhls'.includes(q.m)){const me=(q.d||0)/Math.max(1,h-q.t0);if(Math.abs(me)>Math.abs(q.v)&&me*q.v>=0)q.v=me}
  if(q.m==='t'){const d=q.l-q.x0,me=corte||Math.abs(d)<28?0:d/Math.max(1,h-q.t0),v=Math.abs(q.v)>.25?q.v:Math.abs(me)>.25?me:Math.abs(d)>root.clientWidth*.13?d:0;irA(v?(v<0?1:0):tab)}
  if(q.m==='r'){det.style.transform='';if(!corte&&(q.d>90||q.v>.35&&q.d>24))cierra(q.d);else{an(det,[{transform:`translateX(${q.d}px)`},{transform:'none'}],420);det.style.boxShadow=''}}
  if(q.m==='g'){root.classList.remove('arrs');pan.offsetHeight;if(!corte&&(q.d>90||q.v>.33&&q.d>24))dejaGrupo();else pan.style.transform=''}
  if(q.m==='b'){root.classList.remove('arrs');bus.offsetHeight;bus.style.transform='';if(!corte&&(Math.abs(q.d)>70||Math.abs(q.v)>.33&&Math.abs(q.d)>24))dejaModo()}
+ if(q.m==='s')finSube(q.d,!corte&&(q.d<-TOPE||q.v<-.33&&q.d<-26));
  if(q.m==='l'){finBaja(!corte&&(q.d>TOPE||q.v>.33&&q.d>30))}
  if(q.m==='h'){const e=$('.hoja'),va=dos?q.d>0:q.d<0;if(!corte&&va&&(Math.abs(q.d)>44||Math.abs(q.v)>.3&&Math.abs(q.d)>14))amplia();else{an(e,[{transform:e.style.transform},{transform:'none'}],420);e.style.transform='';$('.tir').classList.remove('on')}}
  if(q.m==='q'){BQ.style.transition=BQ.style.transform='';if(!corte&&(q.d>90||q.v>.35&&q.d>24))cierraB(q.d);else an(BQ,[{transform:`translateX(${q.d}px)`},{transform:'none'}],420)}
@@ -1004,9 +1008,15 @@ const encuentra=v=>{const w=[...new Set(fold(v).split(/\s+/).filter(Boolean))];
   return{x,p:(x.x?10:0)+(t?fold(x.t).startsWith(w[0])?0:1:e?3:2),e:e&&e[1],de:t?'':e?(e[2]?'Nota de '+e[1].t+': ':'En la lista: ')+recorte(e[0],w)+(e[1].g?`, con ${e[1].g}`:''):en(x.n)?recorte(x.n,w):en(x.f.join(' '))?'Filtros: '+x.f.join(', '):''}}).filter(Boolean).sort((a,b)=>a.p-b.p||ord(a.x,b.x));
  let l=mira(w,(t,q)=>t.includes(q));if(!l.length&&w.some(q=>q.length>3)){const pal=q=>t=>t.split(/[^a-z0-9]+/).find(p=>p.length>2&&cerca(p,q)),c=w.map(q=>{if(q.length<4)return q;for(const x of L){const p=pal(q)(fold(x.t+' '+x.n+' '+textos(x.s)));if(p)return p}return q});if(c.join()!==w.join()){l=mira(c,(t,q)=>t.includes(q));return{w:c,l}}}return{w,l}};
 const filaB=({x,e,de},w)=>{const v=vis(x),ds=de||x.n.replace(/\s+/g,' ')||v.map(a=>a.t).join(', ');return `<li class="r ${x.x?'x':''}" data-i="${x.id}" style="--g:${col(x)}"><span class="ck ${x.d===null?'nt':''}"><i></i></span><button class="go" data-bi="${x.id}" data-be="${e?e.id:''}"><span class="t">${marcado(x.t,w)}</span>${ds?`<small>${marcado(ds,w)}</small>`:''}</button>${x.d===null?'':`<span class="m ${x.d<0&&!x.x?'late':''}">${x.x?'Hecho':dl(x.d)}</span>`}${x.g!=='s'&&w.length?ico(gr(x.g).i,col(x)):''}</li>`};
-const pintaB=()=>{const v=bq.value.trim(),y=BR.scrollTop;if(!v){BR.innerHTML=G.map(g=>{const l=L.filter(x=>x.g===g.id&&!x.x).sort(ord);return l.length?`<h3>${ico(g.i,PAL[g.c][0])}${esc(g.n)} <em>${l.length}</em></h3><ul>${l.map(x=>filaB({x},[])).join('')}</ul>`:''}).join('');BR.scrollTop=y;return}
+const pintaB=()=>{const v=bq.value.trim(),y=BR.scrollTop;if(!v){const l=L.filter(x=>!x.x).sort((a,b)=>b.id-a.id).slice(0,5);BR.innerHTML=l.length?`<h3>Lo último que has apuntado</h3><ul>${l.map(x=>filaB({x},[])).join('')}</ul>`:'';BR.scrollTop=0;return}
  const{w,l}=encuentra(v);BR.innerHTML=l.length?`<ul>${l.map(o=>filaB(o,w)).join('')}</ul>`:`<p class="vac">No hay nada con «${esc(v)}».</p><button class="nun" data-bn>${MA2}Apuntar «${esc(v)}»</button>`};
 const abreB=()=>{popOff();$('.to').classList.remove('v');bq.value='';pintaB();BR.scrollTop=0;root.classList.add('bu');BQ.inert=false;trk.inert=$('.bar').inert=true;bq.focus({preventScroll:true})};
+// deslizar hacia arriba sale de la búsqueda si no queda nada por ver debajo; si queda, el gesto recorre los resultados.
+// Sin nada escrito, con el ratón (que baja con la rueda) o empezando en el campo, sale siempre
+const quedaB=()=>{if(!bq.value.trim())return false;if(BR.scrollTop+BR.clientHeight<BR.scrollHeight-3)return true;const u=BR.lastElementChild;return !!u&&!!foco()&&u.getBoundingClientRect().bottom>libre(rr())+4};
+// sube entera, como una hoja, y deja ver Todo por debajo
+const subeB=d=>{BQ.classList.add('hoj');BQ.style.transform=`translateY(${d}px)`};
+const finSube=(d,si)=>{const de={transform:`translateY(${d}px)`,opacity:1,visibility:'visible'},H=-root.clientHeight-30;BQ.style.transform='';const fin=()=>{if(!g||g.m!=='s')BQ.classList.remove('hoj')};if(si)cierraB();const a=an(BQ,[de,{transform:si?`translateY(${H}px)`:'none',opacity:1,visibility:'visible'}],si?300:420,si?'cubic-bezier(.35,.5,.35,1)':undefined);a?.finished?a.finished.then(fin,fin):fin()};
 const cierraB=(x0=0)=>{bq.blur();root.classList.remove('bu');BQ.inert=true;trk.inert=$('.bar').inert=false;render();if(x0)an(BQ,[{transform:`translateX(${x0}px)`,visibility:'visible',opacity:1},{transform:`translateX(${root.clientWidth+20}px)`,visibility:'visible',opacity:1}],260,'cubic-bezier(.3,.8,.3,1)')};
 // abre el apunte y, si lo que buscabas está dentro de su lista, lo señala
 const abreDe=(i,e)=>{const x=it(i),r=e&&busca(x,e);bq.blur();if(r)r.sup.forEach(s=>ple.delete(s.id));abre(i);if(!r)return;setTimeout(()=>{if(open!==i)return;const q=det.querySelector(`[data-e="${e}"]>.s`)||[...det.querySelectorAll('[data-fi]')].find(b=>b.dataset.fi===(r.sup[0]||r.s).g);if(!q)return;const o=bd(),b=o.getBoundingClientRect(),a=sin(q,o,b);if(a.bottom>b.bottom-20)desliza(o,a.bottom-b.bottom+b.height*.4);an(q,[{backgroundColor:'#edb53aaa'},{backgroundColor:'#edb53a00'}],1700,'ease')},calm?0:560)};
@@ -1128,7 +1138,7 @@ const INV=[['Con el teclado abierto',[
 ['Filtrar por grupo','Los iconos de la cabecera. Toca uno y se queda solo ese grupo; tócalo otra vez para volver.',async()=>{await limpio(0);toca($('[data-gf="viaje"]'),100)}],
 ['Información de cada fila','Descripción, 1/3, foto, web y el icono de su grupo, siempre en ese orden.',async()=>{await limpio(0);await flip(()=>{shut.delete('casa');render()},'hcasa');empuja('casa',5);aLaVista(fila(por('Medidas del salón')?.id))}],
 ['Hoy y Fijado','Dos bloques con fondo. No llevan hilo porque el hilo une apuntes del mismo grupo y aquí se mezclan; el grupo lo dicen el color del círculo y el icono.',async()=>{await limpio(0);PG[0].scrollTo({top:0,behavior:'smooth'});await wait(300);selloDe('hoy');await wait(350);selloDe('pin')}],
-['Buscar','Desliza hacia abajo desde cualquier punto de Todo, o toca la lupa. Busca en títulos, notas, listas, filtros, enlaces y hechos, aunque el grupo esté plegado o falte una letra, y dice dónde lo ha encontrado. Al tocarlo, te lo señala.',async()=>{await limpio(0);abreB();await wait(700);for(const c of 'pasaporte'){if(!enB())return;bq.value+=c;pintaB();await wait(90)}await wait(700);const b=BR.querySelector('[data-bi]');if(enB()&&b)b.click()}],
+['Buscar','Desliza hacia abajo desde cualquier punto de Todo, o toca la lupa. Busca en títulos, notas, listas, filtros, enlaces y hechos, aunque el grupo esté plegado o falte una letra, y dice dónde lo ha encontrado. Al tocarlo, te lo señala. Para salir, desliza hacia arriba.',async()=>{await limpio(0);abreB();await wait(700);for(const c of 'pasaporte'){if(!enB())return;bq.value+=c;pintaB();await wait(90)}await wait(700);const b=BR.querySelector('[data-bi]');if(enB()&&b)b.click()}],
 ['Llevar un apunte a otro grupo','Mantenlo pulsado: tiembla, se suelta del hilo y lo llevas con el dedo. El original se queda en su sitio, más claro, hasta que sueltas. Al pasar sobre un grupo se abre; sin fecha eliges la altura, y con fecha va a su día.',async()=>{await limpio(0);const x=por('Preguntas para la tutoría');if(!x||x.x)return;const g=x.g==='viaje'?'icai':'viaje';for(const k of G)shut.add(k.id);shut.delete(x.g);x.pin=false;flip(render,'h'+x.g);await wait(600);const li=fila(x.id);aLaVista(li,true);PG[0].scrollTop+=60;await wait(250);const a=li.getBoundingClientRect(),X=a.left+a.width*.4;lpe={li,id:x.id,x:X,y:a.top+a.height/2,pid:-1,t:li};levanta();if(!AR)return;await wait(650);const lleva=async(f,ms)=>{const n=Math.max(1,Math.round(ms/16)),y0=AR?AR.y:0;for(let i=1;i<=n&&AR;i++){const y=f();llevaA(X,y0+(y-y0)*(1-Math.pow(1-i/n,3)));await espera(16)}};await lleva(()=>yDe(PG[0].querySelector(`[data-f="h${g}"]`))+18,900);await espera(650);const v=otros(g,x).find(y=>y.d===null);if(AR&&v)await lleva(()=>{const e=fila(v.id);return e?yDe(e)+e.offsetHeight+4:AR.y},700);await espera(500);if(AR)await sueltaAR()}],
 ['Crear, cambiar y borrar grupos','Cancelar y Crear quedan abajo, al alcance del pulgar. También se cierra arrastrando hacia abajo desde cualquier punto, y si habías escrito algo, Deshacer lo recupera.',async()=>{await limpio(0);grupo('casa')}],
 ['Deshacer','Aparece un momento sobre la barra al marcar, apuntar o borrar.',async()=>{await limpio(0);const x=por('Devolver el paquete');if(!x||x.x)return;muestra(x);render();await wait(350);marca(x.id)}]]],
@@ -1361,9 +1371,9 @@ const arrastra=async(x,y,dy,ms,fn)=>{pon(x,y);DED.classList.add('v');await esper
 const escribe=async t=>{await limpio(0);modo(true);await wait(480);for(const c of t){if(!root.classList.contains('ad'))return;inp.value+=c;pinBus();await wait(32)}},elg=t=>[...root.querySelectorAll('.elg button')].find(b=>b.textContent.trim()===t);
 const tirador=async dy=>{const t=PG[1].querySelector('.tir');if(!t)return;const[x,y]=en1(t),h=$('.hoja');await arrastra(x,y,dy,480,d=>{if(!h.isConnected)return;h.style.transform=`translateY(${d*.6}px)`;t.classList.toggle('on',Math.abs(d)>44)});if(h.isConnected&&tab)amplia()};
 const NOV=[
+['Entrar y salir de la búsqueda','En Todo, desliza hacia abajo desde cualquier punto para abrirla y hacia arriba para salir, sin tocar Cancelar. Si has buscado algo y quedan resultados por ver, el gesto primero los recorre.',async()=>{await limpio(0);PG[0].scrollTop=0;await espera(400);const x=root.clientWidth*.55,y=root.clientHeight;await arrastra(x,y*.3,120,800,baja);finBaja(true);await espera(1500);if(!enB()||bq.value)return;let u=0;await arrastra(x,y*.42,-150,650,d=>{u=d;subeB(d)});finSube(u,true)}],
 ['Solo Hoy y Mañana abiertos','En la lista del Calendario, los demás tramos empiezan plegados, con su número al lado. Si apuntas algo para uno de ellos, se abre solo.',async()=>{await limpio(1);PG[1].scrollTo({top:0,behavior:calm?'auto':'smooth'});await espera(500);await pulsa(PG[1].querySelector('[data-tr="Próximos 7 días"]'))}],
 ['Mes o 2 semanas, a mano','Los dos iconos están a la derecha, donde se juntan el calendario y la lista. También puedes arrastrar ese borde: hacia arriba, 2 semanas; hacia abajo, el mes.',async()=>{await limpio(1);PG[1].scrollTop=0;await espera(500);await tirador(-80);await espera(1300);if(tab&&dos&&!open)await tirador(80)}],
-['Buscar deslizando','En Todo, desliza hacia abajo desde cualquier punto y suelta cuando lo diga. Con la lista bajada, el gesto solo la sube.',async()=>{await limpio(0);PG[0].scrollTop=0;await espera(400);await arrastra(root.clientWidth*.55,root.clientHeight*.36,120,800,baja);finBaja(true)}],
 ['Grupo en un desplegable','Se superpone al panel y se ven todos los grupos a la vez, sin deslizar de lado.',async()=>{await escribe('Comprar adaptador');if(await pulsa($('.gru')))await pulsa(elg(G.find(g=>g.id==='viaje')?.n),900)}],
 ['Días rápidos y hora exacta','Hoy, Mañana, Finde y Otro, que abre el calendario. «Añadir hora» saca dos ruedas en lugar de horas sugeridas.',async()=>{await escribe('Cena con Ana');await pulsa($('.rd [data-ad="1"]'));if(!await pulsa($('.hor')))return;await espera(500);const u=root.querySelectorAll('.rus ul');if(!u[1])return;u[0].scrollTo({top:20*40,behavior:calm?'auto':'smooth'});await espera(650);u[1].scrollTo({top:30*40,behavior:calm?'auto':'smooth'});await espera(600);await pulsa(root.querySelector('.pon'))}],
 ['Fecha de un apunte','Los mismos botones, en un desplegable pequeño que no empuja el texto. Antes salía el calendario entero.',async()=>{await entra('Escapada a Lisboa');if(await pulsa(q('.wh'),300))await pulsa(q('.dia [data-fd="1"]'),700)}]];
