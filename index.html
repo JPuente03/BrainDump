@@ -460,7 +460,9 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 .ok1{flex:none;position:relative;z-index:3;height:56px;padding:4px 16px 0;background:#fff;box-shadow:0 -12px 12px -4px #fff;transform:translateY(calc(-1*max(0px,var(--tk,0px) - 72px)));transition:transform .3s var(--sal)}.ok1 .nu2{margin:0}
 @media(max-height:620px){.un .bus{padding-top:15px}.un .chs{padding-top:8px}.un .qd{height:36px}}
 /* ---------- llevar un elemento de la lista a otro sitio ---------- */
-.det .s textarea:not(:focus){pointer-events:none}.det .s{cursor:text;transition:background .2s,opacity .2s}
+.det .s textarea:not(:focus){pointer-events:none}.det .s{cursor:default;transition:background .2s,opacity .2s}
+.det .s:has([data-pl]){cursor:pointer}.det .s.let{cursor:text}.det .s textarea{cursor:inherit}
+@media(hover:hover){.det .s:has([data-pl]):not(.let):hover .ct{color:var(--tin)}}
 .e.pre>.s{opacity:.6}.s.sem{opacity:.38}.lev>.sub,.lev>.nn{display:none}
 .det .hue .hu{height:calc(var(--r1) - 8px);margin:4px 0 4px 6px}.det .sub .hue .hu{height:calc(var(--r2) - 8px)}
 .nf .hd{min-width:0;border-radius:12px;transition:background .2s}.nf .hd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nf .hd em,.nf .hd .ic{flex:none}.nf .hd>svg:last-child{flex:none;width:10px;margin-left:3px;color:var(--mu);transition:transform .3s var(--sal)}.nf .hd[aria-expanded=false]>svg:last-child{transform:rotate(-90deg)}.nf .ed{padding:0 8px 0 12px}.hil.dest>.nf .hd{background:color-mix(in srgb,var(--g) 24%,#fff)}
@@ -476,14 +478,14 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 <link rel="manifest" href="manifest.webmanifest">
 <style>@media(max-width:500px){html{background:#fff}#ops{box-sizing:border-box;padding-top:env(safe-area-inset-top)!important;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 14px))!important}}</style>
 <style>
-@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 30 dic, 20:54";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
+@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 30 dic, 21:03";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
 #nueva{position:fixed;z-index:99;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 150px);display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:26px;background:#1b1a21;color:#fff;font:500 14px/18px "Instrument Sans",sans-serif;box-shadow:0 8px 24px #0003}
 #nueva span{flex:1}#nueva button{flex:none;height:36px;padding:0 14px;border:0;border-radius:18px;background:#fff;color:#1b1a21;font:inherit;font-weight:700}#nueva .x{background:none;color:#fff;padding:0 8px;font-weight:500}
 </style>
 <script>
 // Al abrir la app, o al volver a ella, mira si hay una versión más reciente.
 // Si aún no se ha tocado nada, se recarga sola; si no, avisa, porque al recargar se pierde lo apuntado.
-{const V='110e510dda';let usada=false,mirando=false,luego='';
+{const V='12cc0a1a7e';let usada=false,mirando=false,luego='';
 for(const e of['pointerdown','touchstart','keydown','input'])addEventListener(e,x=>{if(x.isTrusted)usada=true},{capture:true,passive:true});
 const pon=async v=>{try{sessionStorage.setItem('ver',v)}catch{}try{await fetch('./',{cache:'reload'})}catch{}location.replace('./?v='+v)};
 const avisa=v=>{if(document.getElementById('nueva'))return;const d=document.createElement('div');d.id='nueva';d.setAttribute('role','status');
@@ -1096,7 +1098,7 @@ root.onpointercancel=e=>{noLp();if(AR)return sueltaAR(true);if(g&&e.pointerId===
 {let y=0;PG[0].addEventListener('scroll',()=>{const d=PG[0].scrollTop-y;y=PG[0].scrollTop;todos(Math.max(-24,Math.min(24,d))*.075)},{passive:true})}
 root.onclick=e=>{const ec=encampo;encampo=false;if(mv){mv=false;e.preventDefault();return}if(e.target.classList.contains('velo'))return ng?dejaGrupo():dejaModo();const b=e.target.closest('button');if(!e.target.closest('.pop')&&!(b&&('pg'in b.dataset||'pm'in b.dataset||'pd'in b.dataset||b.dataset.b==='sf')))popOff();
  // tocar en un hueco termina lo que se estaba escribiendo
- if(!b){const s=!ec&&e.target.closest('.det .e>.s');if(s)return tocaEl(s,e);if(!ec&&!e.target.closest('a,input,textarea,label'))foco()?.blur();return}
+ if(!b){const s=(!ec||e.target===foco())&&e.target.closest('.det .e>.s');if(s)return tocaEl(s,e);if(!ec&&!e.target.closest('a,input,textarea,label'))foco()?.blur();return}
  const D=b.dataset,h=k=>k in D,x=it(open);
  if(b.classList.contains('mas'))modo(true);else if(h('ca'))dejaModo();else if(h('tab')){irA(+D.tab)}else if(h('ck'))marca(+D.ck);else if(h('lu'))abreB();else if(h('bx'))cierraB();else if(h('bi'))abreDe(+D.bi,+D.be);else if(h('bn')){const v=bq.value.trim();cierraB();modo(true);inp.value=v;pinBus()}else if(h('tr'))flip(()=>{plg.has(D.tr)?plg.delete(D.tr):plg.add(D.tr);render()},'t'+D.tr);else if(h('go'))abre(+D.go);else if(h('x'))cierra();else if(h('des'))deshace();
  else if(h('gf')){const k=D.gf===gf?'':D.gf;if(k)shut.delete(k);flip(()=>{gf=k;render()},'h'+(k||'hoy'));PG[0].scrollTop=0;sello($(`[data-gf="${D.gf}"] .ic`));todos(3)}
@@ -1231,7 +1233,16 @@ const sueltaE=async no=>{const q=AR,x=it(open),o=bd(),h=q.hue;AR=null;clearTimeo
  an(q.gh.firstChild,[{transform:getComputedStyle(q.gh.firstChild).transform},{transform:'none'}],280,SO,{fill:'forwards'});await an(q.gh,[{transform:q.gh.style.transform||'none'},{transform:`translate(${+m[1]+dx}px,${+m[2]+y-a.top}px)`}],280,SO,{fill:'forwards'}).finished.catch(()=>{});q.gh.remove();
  if(!f&&s1){sello(s1.querySelector('.ic'))}if(f){f.style.opacity='';f.querySelectorAll(':scope>.sub,:scope>.nn').forEach(e=>an(e,[{opacity:0},{opacity:1}],240,'ease'));if(va&&f.isConnected){an(s1,[{backgroundColor:col(x)+'66'},{backgroundColor:col(x)+'00'}],1100,'ease');empuja(f.closest('.sec').dataset.key,4)}}if(t)aviso(t)};
 // las filas de la lista solo son un campo de texto cuando se escribe en ellas: así, mantenerlas pulsadas no abre la lupa ni selecciona texto
-const tocaEl=(s,e)=>{const t=s.querySelector('textarea');if(!t||t===foco())return;enfoca(t);const c=document.caretPositionFromPoint?.(e.clientX,e.clientY);if(c&&c.offsetNode===t)t.setSelectionRange(c.offset,c.offset)};
+// se escribe tocando la palabra, con algo de margen; el resto de la línea pliega y despliega lo que cuelga de ella
+const letraEn=t=>{const w=t.offsetWidth,l=t._l;if(l&&l.v===t.value&&l.w===w)return l.r;const m=document.createElement('div'),c=getComputedStyle(t);m.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;box-sizing:border-box;width:${w}px;white-space:pre-wrap;overflow-wrap:break-word`;
+ for(const k of['font','fontStretch','fontVariationSettings','letterSpacing','wordSpacing','lineHeight','padding'])m.style[k]=c[k];m.textContent=t.value;document.body.append(m);const o=m.getBoundingClientRect(),g=document.createRange();g.selectNodeContents(m);const r=[...g.getClientRects()].map(q=>({a:q.left-o.left,b:q.right-o.left,y:(q.top+q.bottom)/2-o.top}));m.remove();if(document.fonts?.status!=='loading')t._l={v:t.value,w,r};return r};
+const enLetra=(t,e)=>{if(!t.value.trim())return true;const q=t.getBoundingClientRect(),z=q.width/t.offsetWidth||1,x=(e.clientX-q.left)/z,y=(e.clientY-q.top)/z,r=letraEn(t);if(!r.length)return true;const n=r.reduce((a,b)=>Math.abs(b.y-y)<Math.abs(a.y-y)-1?b:a),l=r.filter(a=>Math.abs(a.y-n.y)<2),ra=e.pointerType==='mouse';
+ return x<=Math.max(Math.max(...l.map(a=>a.b))+(ra?8:14),ra?24:44)};
+const tocaEl=(s,e)=>{const t=s.querySelector('textarea');if(!t)return;const f=foco();
+ if(!enLetra(t,e)){const b=s.querySelector('[data-pl]');if(b){if(t!==f||t.selectionStart===t.selectionEnd)b.click()}else if(t!==f)f?.blur();return}
+ if(t===f)return;enfoca(t);const c=document.caretPositionFromPoint?.(e.clientX,e.clientY);if(c&&c.offsetNode===t)t.setSelectionRange(c.offset,c.offset)};
+// con ratón, el cursor dice qué hará el toque
+det.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const s=e.target.closest?.('.e>.s');s?.classList.toggle('let',!e.target.closest('button')&&enLetra(s.querySelector('textarea'),e))},{passive:true});
 // ---------- elegir grupo, día y hora: un desplegable que se superpone, igual en toda la app ----------
 // eligeG(boton,actual,fn,{gs,nuevo}): fn(id); gs, otros grupos que enseñar; nuevo, qué hacer con «Grupo nuevo» (si no se da, no sale)
 // eligeD(boton,actual,fn): calendario, en días desde hoy; fn(n), o fn(null) para quitar la fecha
@@ -1554,6 +1565,7 @@ const arrastra=async(x,y,dy,ms,fn)=>{pon(x,y);DED.classList.add('v');await esper
 const escribe=async t=>{await limpio(0);modo(true);await wait(480);for(const c of t){if(!root.classList.contains('ad'))return;inp.value+=c;pinBus();await wait(32)}},elg=t=>[...root.querySelectorAll('.elg button')].find(b=>b.textContent.trim()===t);
 const tirador=async(dy,ms=1100)=>{const t=PG[1].querySelector('.tir');if(!t)return;const[x,y]=en1(t),s=PG[1].scrollTop;let u=0;await arrastra(x,y+8,dy,ms,d=>{u=d;if(tab)tiraC(d,s)});sueltaC(u,0)};
 const NOV=[
+['Plegar tocando la línea','En una lista, toca la palabra para escribir en ella. Si tocas el resto de la línea, se pliega o se despliega lo que lleva dentro.',async()=>{const x=await entra('Preparar el viaje'),y=x?.s.find(s=>s.s.length),li=()=>q(`[data-e="${y.id}"]>.s`);if(!y)return;const toca=async()=>{const s=li();if(!s)return;const a=s.getBoundingClientRect(),r=rr(),z=r.width/root.clientWidth,X=a.left+a.width*.62,Y=a.top+a.height/2;pon((X-r.left)/z,(Y-r.top)/z);DED.classList.add('v');await espera(260);DED.animate([{scale:1},{scale:.72},{scale:1}],{duration:220});await espera(150);li()?.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:X,clientY:Y}));await espera(160);DED.classList.remove('v')};veo(li());await espera(500);await toca();await espera(1100);await toca()}],
 ['Más cosas a la vista','La letra mide lo mismo, pero las líneas van más juntas en Todo, en el Calendario, dentro de los apuntes y al revisar. En el iPhone caben unos tres elementos más de una lista.',async()=>{await entra('Maleta')}],
 ['Plegar los filtros','Dentro de un apunte, toca el título de un bloque para plegarlo o desplegarlo, como los grupos en Todo. Editar aparece al lado cuando está abierto.',async()=>{const x=await entra('Maleta');if(!x)return;await pulsa(q('[data-pf=""]'),500);await espera(1100);await pulsa(q('[data-pf=""]'),0)}],
 ['Reordenar una lista','Mantén pulsado un elemento y llévalo a su sitio, igual que los apuntes en Todo. También cambia de sección o entra en otra lista, y lo que cuelga de él va con él. Al final de una lista de dentro, muévelo hacia la derecha para dejarlo dentro o hacia la izquierda para sacarlo.',async()=>{const x=await entra('Maleta'),y=x?.s[4],li=y&&q(`[data-e="${y.id}"]`);if(!li)return;const[X,Y]=en1(li.firstElementChild),r=rr(),z=r.width/root.clientWidth;pon(X,Y);DED.classList.add('v');await espera(420);lpe={li,id:y.id,x:r.left+X*z,y:r.top+Y*z,pid:-1,t:li};levantaE();if(!AR)return DED.classList.remove('v');await espera(500);const lleva=async(de,a,ms)=>{const n=Math.round(ms/16);for(let i=1;i<=n&&AR;i++){const d=de+(a-de)*(1-Math.pow(1-i/n,2.200));pon(X,Y+d);llevaA(r.left+X*z,r.top+(Y+d)*z);await espera(16)}};await lleva(0,-118,1100);await espera(500);DED.classList.remove('v');if(AR)await sueltaAR()}],
