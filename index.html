@@ -376,12 +376,12 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 .blq .d{height:auto;color:var(--tx)}
 /* el mes */
 .blq.m .d{padding:1.500px 0}
-.blq .d span,.en{position:relative;width:32px;height:30px;line-height:30px;border-radius:10px;font-size:14px;font-weight:500;color:inherit;background:none;text-align:center}
+.blq .d span,.nue{position:relative;width:32px;height:30px;line-height:30px;border-radius:10px;font-size:14px;font-weight:500;color:inherit;background:none;text-align:center}
 .blq .d.pas:not(.con) span,.blq .d.ot:not(.con) span{color:color-mix(in srgb,var(--tx) 50%,var(--ci))}
-.blq span u,.en u{position:absolute;inset:0;margin:0;height:auto;display:flex;gap:0;border-radius:inherit;overflow:hidden;text-decoration:none}.blq span u i,.blq span u i:only-child,.en u i{flex:1;width:auto;height:auto;border-radius:0!important;background:color-mix(in srgb,var(--g) var(--mz),#fff)}
+.blq span u,.nue u{position:absolute;inset:0;margin:0;height:auto;display:flex;gap:0;border-radius:inherit;overflow:hidden;text-decoration:none}.blq span u i,.blq span u i:only-child,.nue u i{flex:1;width:auto;height:auto;border-radius:0!important;background:color-mix(in srgb,var(--g) var(--mz),#fff)}
 .blq .d span:has(u){color:var(--ink)}
-.blq .d.hoy span{font-weight:750}.blq .d.hoy span::after,.en.hoy::after{content:"";position:absolute;inset:-1.500px;border-radius:11.500px;border:2.200px solid var(--tx)}
-.blq .d[aria-pressed=true] span,.en.sel{background:var(--tx);color:var(--ci)}.blq .d[aria-pressed=true] span u{display:none}
+.blq .d.hoy span{font-weight:750}.blq .d.hoy span::after,.nue.hoy::after{content:"";position:absolute;inset:-1.500px;border-radius:11.500px;border:2.200px solid var(--tx)}
+.blq .d[aria-pressed=true] span,.nue.sel{background:var(--tx);color:var(--ci)}.blq .d[aria-pressed=true] span u{display:none}
 /* dos semanas */
 .blq.q{padding:6px 5px 2px}.cbz{display:flex;align-items:center;gap:10px;padding:0 3px 0 8px;margin-bottom:3px}.cbz .ast .ic{width:26px;height:26px}.cbz .tt{flex:1;font-size:19px;letter-spacing:-.015em;padding:0}.cbz .gs{margin:0;display:block}.cbz .gs button{width:36px;height:34px;padding:0;justify-content:center}
 .blq.q .gr{gap:0 2px}
@@ -393,7 +393,7 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 /* el paso de una vista a la otra */
 .enE{pointer-events:none}.enE>.blq:not(.esc){visibility:hidden}.blq.esc{position:absolute;left:8px;right:8px;top:0;overflow:hidden;contain:layout paint}.esc>*,.ecl>*{position:absolute;margin:0;white-space:nowrap}
 .ecl{overflow:hidden}.ev svg{width:100%!important;height:100%!important;display:block}.et{font-weight:700;line-height:34px;letter-spacing:-.01em}.et.ay{font:600 14px/36px "Instrument Sans",sans-serif;text-align:center;letter-spacing:0}.et em{font:500 14px/20px "Instrument Sans",sans-serif}
-.esc .izq .ast,.esc .izq [aria-pressed=true] .ic{visibility:hidden}.en{display:grid;place-items:center;line-height:1}.ec{overflow:hidden}.ec b{position:absolute;left:0;top:0;margin:0;background:none!important;white-space:normal}.eem{white-space:nowrap}
+.esc .izq .ast,.esc .izq [aria-pressed=true] .ic{visibility:hidden}.nue{display:grid;place-items:center;line-height:1}.ec{overflow:hidden}.ec b{position:absolute;left:0;top:0;margin:0;background:none!important;white-space:normal}.eem{white-space:nowrap}
 .vie{position:absolute;left:16px;right:16px;top:24px;pointer-events:none}
 /* qué vista se ve: una pastilla que va de un icono al otro */
 .vi{position:relative}.vi>i{position:absolute;left:3px;top:3px;width:46px;height:32px;border-radius:16px;background:var(--ink)}.vi.b>i{transform:translateX(46px)}.vi button{position:relative}.vi [aria-pressed=true]{background:none}.tir{cursor:grab}.tir.on{cursor:grabbing}
@@ -488,14 +488,14 @@ a.m{color:var(--ac);text-decoration:none;align-self:stretch;display:flex;align-i
 <link rel="manifest" href="manifest.webmanifest">
 <style>@media(max-width:500px){html{background:#fff}#ops{box-sizing:border-box;padding-top:env(safe-area-inset-top)!important;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 14px))!important}}</style>
 <style>
-@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 31 dic, 01:19";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
+@media(max-width:500px){.trk>.pg:first-child::after{content:"Versión del 31 dic, 01:26";display:block;padding:18px 0 0 40px;font-size:12px;line-height:16px;color:#6b6974}}
 #nueva{position:fixed;z-index:99;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 150px);display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:26px;background:#1b1a21;color:#fff;font:500 14px/18px "Instrument Sans",sans-serif;box-shadow:0 8px 24px #0003}
 #nueva span{flex:1}#nueva button{flex:none;height:36px;padding:0 14px;border:0;border-radius:18px;background:#fff;color:#1b1a21;font:inherit;font-weight:700}#nueva .x{background:none;color:#fff;padding:0 8px;font-weight:500}
 </style>
 <script>
 // Al abrir la app, o al volver a ella, mira si hay una versión más reciente.
 // Si aún no se ha tocado nada, se recarga sola; si no, avisa, porque al recargar se pierde lo apuntado.
-{const V='c144eaccc9';let usada=false,mirando=false,luego='';
+{const V='5562fbc16d';let usada=false,mirando=false,luego='';
 for(const e of['pointerdown','touchstart','keydown','input'])addEventListener(e,x=>{if(x.isTrusted)usada=true},{capture:true,passive:true});
 const pon=async v=>{try{sessionStorage.setItem('ver',v)}catch{}try{await fetch('./',{cache:'reload'})}catch{}location.replace('./?v='+v)};
 const avisa=v=>{if(document.getElementById('nueva'))return;const d=document.createElement('div');d.id='nueva';d.setAttribute('role','status');
@@ -759,7 +759,7 @@ const prepC=()=>{const a=vista(),s0=PG[1].scrollTop;PG[1].getAnimations({subtree
      if(c){const n=c.e;n.style.width=c.r[2]+'px';n.style.height=c.r[3]+'px';e.append(n);op(n,[0,0],[.420,0],[.880,1],[1,1])}else op(e,[0,1],[GIR,1],[.700,0],[1,0]);if(!m)op(e,[0,0],[.350,1],[1,1])})}
    if(em)op(nu(C,'eem',em.h,en(em.r,Q.y1),en(em.r,Q.y1)),[0,0],[.650,0],[1,1])}
   num.push([o,m,q,r,s])});
- num.forEach(([o,m,q,r,s])=>{const T=m||q,e=nu(C,`en ${o?'':'hoy'} ${T.p==='true'?'sel':''}`,q?`<q>${dia(o).getDate()}</q>`:m.h,r,s);K(e,[{offset:0,color:T.c},{offset:/con/.test(T.k)?.500:0,color:T.c},{offset:.900,color:(q||m).c},{offset:1,color:(q||m).c}]);e.style.fontWeight=T.f;if(!q)op(e,[0,1],[.550,0],[1,0]);else if(!m)op(e,[0,0],[.350,1],[1,1])});
+ num.forEach(([o,m,q,r,s])=>{const T=m||q,e=nu(C,`nue ${o?'':'hoy'} ${T.p==='true'?'sel':''}`,q?`<q>${dia(o).getDate()}</q>`:m.h,r,s);K(e,[{offset:0,color:T.c},{offset:/con/.test(T.k)?.500:0,color:T.c},{offset:.900,color:(q||m).c},{offset:1,color:(q||m).c}]);e.style.fontWeight=T.f;if(!q)op(e,[0,1],[.550,0],[1,0]);else if(!m)op(e,[0,0],[.350,1],[1,1])});
  // la lista sube o baja con el borde del bloque; si cambia lo que enseña, se funde
  const H=$('.hoja'),vi=H.querySelector('.vi');K(vi.querySelector('i'),[{transform:'none'},{transform:'translateX(46px)'}]);vi.querySelectorAll('button').forEach((e,i)=>K(e,[{color:i?'#8b8994':'#fff'},{color:i?'#fff':'#8b8994'}]));
  if(vj){const d=document.createElement('div');d.className='vie';d.append(...vj);const va=[[0,1],[.600,0],[1,0]],vi1=[[0,0],[.400,0],[1,1]],f=a.dos?vi1:va,g=a.dos?va:vi1;[...H.children].slice(1).forEach(e=>op(e,...g));H.append(d);op(d,...f)}
